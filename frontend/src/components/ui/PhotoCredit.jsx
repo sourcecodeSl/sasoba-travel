@@ -8,7 +8,7 @@ export default function PhotoCredit({ credit, className = '' }) {
       href={credit.source}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex max-w-[80vw] items-center gap-1.5 truncate rounded-full bg-white/85 px-2.5 py-1 text-[10px] text-navy-900/70 ring-1 ring-gold/30 backdrop-blur transition hover:text-navy-900 ${className}`}
+      className={`inline-flex max-w-[80vw] items-center gap-1.5 truncate rounded-full bg-navy-950/60 px-2.5 py-1 text-[10px] text-white/70 backdrop-blur transition hover:text-white ${className}`}
     >
       <Camera className="h-3 w-3 shrink-0" />
       <span className="truncate">

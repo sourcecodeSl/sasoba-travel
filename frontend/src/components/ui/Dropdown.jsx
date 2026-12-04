@@ -29,7 +29,7 @@ export default function Dropdown({ label, icon: Icon, value, options, onChange, 
         aria-expanded={open}
         aria-label={label}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-semibold tracking-wide text-navy-900/80 transition hover:bg-gold-pale hover:text-navy-900"
+        className="flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-semibold tracking-wide text-white/85 transition hover:bg-white/10 hover:text-white"
       >
         {Icon && <Icon className="h-3.5 w-3.5" />}
         {current?.short ?? current?.label}
@@ -57,10 +57,10 @@ export default function Dropdown({ label, icon: Icon, value, options, onChange, 
                     onChange(o.value);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm text-navy-900/80 transition hover:bg-gold-pale hover:text-navy-900"
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm text-white/80 transition hover:bg-white/10 hover:text-white"
                 >
                   <span>{o.label}</span>
-                  {o.value === value && <Check className="h-4 w-4 text-gold" />}
+                  {o.value === value && <Check className="h-4 w-4 text-sun" />}
                 </button>
               </li>
             ))}

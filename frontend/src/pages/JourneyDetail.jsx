@@ -47,9 +47,9 @@ export default function JourneyDetail() {
         crumbs={[{ label: 'Curated Journeys', to: '/journeys' }, { label: pkg.title }]}
         tall
       >
-        <div className="flex flex-wrap items-center gap-4 text-sm text-navy-900/85">
+        <div className="flex flex-wrap items-center gap-4 text-sm text-white/80">
           <span className="flex items-center gap-2"><Stars rating={pkg.rating} /> {pkg.rating.toFixed(1)}{pkg.reviews > 0 && ` · ${pkg.reviews} reviews`}</span>
-          {pkg.route.length > 0 && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-gold" /> {pkg.route.join(' → ')}</span>}
+          {pkg.route.length > 0 && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-sun" /> {pkg.route.join(' → ')}</span>}
         </div>
       </PageHero>
 
@@ -61,7 +61,7 @@ export default function JourneyDetail() {
               <p className="mt-2 text-navy-800/60">A suggested rhythm. Every day can be changed to suit you.</p>
             </Reveal>
             {pkg.itinerary.length === 0 && (
-              <p className="mt-8 rounded-3xl bg-white p-6 text-navy-800/70 ring-1 ring-gold/35">
+              <p className="mt-8 rounded-3xl bg-white p-6 text-navy-800/70 ring-1 ring-navy-900/5">
                 Your journey designer will shape the day-by-day plan around your dates and interests.
               </p>
             )}
@@ -82,7 +82,7 @@ export default function JourneyDetail() {
                     transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.1 }}
                     className="bg-feather absolute top-1 -left-[43px] grid h-6 w-6 place-items-center rounded-full ring-4 ring-porcelain"
                   />
-                  <div className="rounded-3xl bg-white p-6 ring-1 ring-gold/35 transition-shadow hover:shadow-luxe">
+                  <div className="rounded-3xl bg-white p-6 ring-1 ring-navy-900/5 transition-shadow hover:shadow-luxe">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-teal">Day {stop.day}</p>
                     <h3 className="mt-1 font-display text-2xl font-semibold">{stop.title}</h3>
                     <p className="mt-2 leading-relaxed text-navy-800/70">{stop.text}</p>
@@ -92,15 +92,15 @@ export default function JourneyDetail() {
             </ol>
 
             <Reveal className="mt-14 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-3xl bg-white p-6 ring-1 ring-gold/35">
+              <div className="rounded-3xl bg-white p-6 ring-1 ring-navy-900/5">
                 <h3 className="font-display text-2xl font-semibold">Included</h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {INCLUDED.map((x) => (
-                    <li key={x} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {x}</li>
+                    <li key={x} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /> {x}</li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-3xl bg-white p-6 ring-1 ring-gold/35">
+              <div className="rounded-3xl bg-white p-6 ring-1 ring-navy-900/5">
                 <h3 className="font-display text-2xl font-semibold">Not included</h3>
                 <ul className="mt-4 space-y-2.5 text-sm text-navy-800/70">
                   {EXCLUDED.map((x) => (
@@ -112,38 +112,38 @@ export default function JourneyDetail() {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal className="gold-frame rounded-[2rem] bg-cream p-6 text-navy-900 shadow-luxe sm:p-8">
-              <p className="text-xs uppercase tracking-widest text-navy-900/60">Starting from</p>
+            <Reveal className="rounded-[2rem] bg-navy-900 p-6 text-white shadow-luxe sm:p-8">
+              <p className="text-xs uppercase tracking-widest text-white/50">Starting from</p>
               <p className="font-display text-5xl font-semibold">{pkg.priceFrom > 0 ? formatPrice(pkg.priceFrom) : 'On request'}</p>
-              <p className="text-xs text-navy-900/60">per person, twin share · fully customisable</p>
+              <p className="text-xs text-white/50">per person, twin share · fully customisable</p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-pale/60 px-3 py-1.5 text-xs"><CalendarDays className="h-3.5 w-3.5 text-gold" /> {pkg.days} days</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs"><CalendarDays className="h-3.5 w-3.5 text-sun" /> {pkg.days} days</span>
                 <TripadvisorBadge />
               </div>
-              <ul className="mt-6 space-y-2.5 border-t border-gold/35 pt-6 text-sm text-navy-900/85">
+              <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-6 text-sm text-white/80">
                 {pkg.highlights.map((h) => (
-                  <li key={h} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {h}</li>
+                  <li key={h} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /> {h}</li>
                 ))}
               </ul>
               <div className="mt-6 space-y-2">
                 <button
                   type="button"
                   onClick={() => setEnquire(true)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-feather px-5 py-3.5 text-sm font-semibold text-white ring-1 ring-gold/60 shadow-glow transition hover:brightness-110"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-5 py-3.5 text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-110"
                 >
                   <Send className="h-4 w-4" /> Send an enquiry
                 </button>
-                <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white transition hover:brightness-110">
+                <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-emerald px-5 py-3.5 text-sm font-semibold transition hover:brightness-110">
                   <WhatsAppIcon className="h-4 w-4" /> Enquire on WhatsApp
                 </a>
                 <a
                   href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry: ${pkg.title}`)}&body=${encodeURIComponent(message)}`}
-                  className="flex items-center justify-center gap-2 rounded-full border border-gold/35 px-5 py-3.5 text-sm font-semibold transition hover:border-gold hover:text-gold"
+                  className="flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3.5 text-sm font-semibold transition hover:border-sun hover:text-sun"
                 >
                   <Mail className="h-4 w-4" /> Request by Email
                 </a>
               </div>
-              <Link to="/journeys" className="mt-4 flex items-center justify-center gap-2 text-sm text-navy-900/70 hover:text-navy-900">
+              <Link to="/journeys" className="mt-4 flex items-center justify-center gap-2 text-sm text-white/60 hover:text-white">
                 <ArrowLeft className="h-4 w-4" /> All journeys
               </Link>
             </Reveal>
@@ -163,7 +163,7 @@ export default function JourneyDetail() {
       )}
 
       {others.length > 0 && (
-        <section className="border-y border-gold/30 bg-cream py-20">
+        <section className="bg-navy-950 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading dark align="left" eyebrow="You may also like" title="Similar" accent="journeys" />
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

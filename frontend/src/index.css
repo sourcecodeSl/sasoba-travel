@@ -5,27 +5,23 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-brand: 'Poppins', 'Inter', ui-sans-serif, sans-serif;
 
-  /* Logo blues — used for text and accents on white */
-  --color-navy-950: #0c2257;
-  --color-navy-900: #102c6b;
-  --color-navy-800: #1d3f86;
+  --color-navy-950: #050d22;
+  --color-navy-900: #081633;
+  --color-navy-800: #1b3566;
+  --color-teal: #0090b8;
+  --color-emerald: #22b8dc;
+  --color-gold: #1fa9d6;
+  --color-sun: #4cc9f0;
+  --color-sunset: #3b74e8;
+  /* Logo colours */
   --color-royal: #16449a;
   --color-cyan: #0090b8;
-  --color-teal: #0090b8;
-  --color-emerald: #13a0c8;
-  --color-sunset: #16449a;
 
-  /* Gold */
-  --color-gold: #b8913f;
-  --color-sun: #c9a557;
-  --color-gold-soft: #e7d4a6;
-  --color-gold-pale: #f6eedb;
+  --color-porcelain: #fafafa;
+  --color-cream: #f7f3ea;
 
-  --color-porcelain: #ffffff;
-  --color-cream: #fbf8f1;
-
-  --shadow-luxe: 0 24px 50px -24px rgb(16 44 107 / 0.25), 0 10px 20px -12px rgb(16 44 107 / 0.12);
-  --shadow-glow: 0 0 0 1px rgb(184 145 63 / 0.35), 0 16px 36px -16px rgb(184 145 63 / 0.55);
+  --shadow-luxe: 0 30px 60px -20px rgb(8 22 51 / 0.35), 0 12px 24px -12px rgb(8 22 51 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(76 201 240 / 0.25), 0 20px 50px -15px rgb(31 169 214 / 0.45);
 }
 
 @layer base {
@@ -33,24 +29,19 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-navy-900 antialiased;
-  }
-  h1,
-  h2,
-  h3 {
-    letter-spacing: 0.01em;
+    @apply bg-porcelain font-sans text-navy-900 antialiased;
   }
   ::selection {
-    background: #e7d4a6;
-    color: #102c6b;
+    background: #4cc9f0;
+    color: #081633;
   }
 }
 
 @utility glass {
-  background: rgb(255 255 255 / 0.82);
+  background: rgb(255 255 255 / 0.08);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgb(184 145 63 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.14);
 }
 
 /* Stops browser autofill painting light-blue boxes on dark inputs: the UA background is held
@@ -66,46 +57,22 @@
   }
 }
 
-/* Solid white panel with a gold hairline (menus, pop-overs, the search bar). */
 @utility glass-dark {
-  background: rgb(255 255 255 / 0.97);
+  background: rgb(8 22 51 / 0.72);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgb(184 145 63 / 0.4);
-}
-
-/* Gold frame like the brochure cards: thin gold border with a softer inner line. */
-@utility gold-frame {
-  border: 1px solid rgb(184 145 63 / 0.55);
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px rgb(184 145 63 / 0.22);
-}
-
-@utility text-gold-sheen {
-  background-image: linear-gradient(100deg, #9c7a2f 0%, #d8b968 45%, #b8913f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gold-sheen {
-  background-image: linear-gradient(110deg, #a9832f 0%, #d8b968 50%, #b8913f 100%);
-}
-
-/* Gold rule with a small diamond in the middle — section divider. */
-@utility gold-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(184 145 63 / 0.7) 20%, rgb(184 145 63 / 0.7) 80%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.1);
 }
 
 @utility text-feather {
-  background-image: linear-gradient(100deg, #16449a 0%, #1d5fae 40%, #0090b8 100%);
+  background-image: linear-gradient(100deg, #4cc9f0 0%, #3b74e8 30%, #22b8dc 65%, #0090b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility bg-feather {
-  background-image: linear-gradient(120deg, #16449a 0%, #0a74ad 55%, #0090b8 100%);
+  background-image: linear-gradient(120deg, #0090b8 0%, #22b8dc 35%, #1fa9d6 75%, #3b74e8 100%);
 }
 
 @utility no-scrollbar {

@@ -29,7 +29,7 @@ export default function StaysPage() {
 
       <section className="bg-porcelain py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_10px_40px_-20px_rgb(16_44_107/0.2)] ring-1 ring-gold/35 no-scrollbar">
+          <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_10px_40px_-20px_rgb(8_22_51/0.35)] ring-1 ring-navy-900/5 no-scrollbar">
             {[{ id: 'all', label: 'All stays' }, ...BUILDER.tiers].map((t) => (
               <button
                 key={t.id}
@@ -38,7 +38,7 @@ export default function StaysPage() {
                 aria-pressed={tier === t.id}
                 className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap ${tier === t.id ? 'text-navy-900' : 'text-navy-800/60 hover:text-navy-900'}`}
               >
-                {tier === t.id && <motion.span layoutId="tier" className="absolute inset-0 rounded-full bg-gold-pale ring-1 ring-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+                {tier === t.id && <motion.span layoutId="tier" className="absolute inset-0 rounded-full bg-sun" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
                 <span className="relative">{t.label}</span>
               </button>
             ))}
@@ -55,26 +55,26 @@ export default function StaysPage() {
         </div>
       </section>
 
-      <section className="border-y border-gold/30 bg-cream py-20 sm:py-24">
+      <section className="bg-navy-900 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading dark eyebrow="Our promise" title="Chosen with" accent="care" />
           <motion.div variants={stagger(0.12)} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-14 grid gap-5 md:grid-cols-3">
             {STAY_PROMISES.map((p) => {
               const Icon = getIcon(p.icon);
               return (
-                <motion.div key={p.title} variants={fadeUp} className="gold-frame rounded-3xl bg-white p-7 text-navy-900">
+                <motion.div key={p.title} variants={fadeUp} className="glass rounded-3xl p-7 text-white">
                   <span className="bg-feather grid h-12 w-12 place-items-center rounded-2xl"><Icon className="h-6 w-6" /></span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm text-navy-900/80">{p.text}</p>
+                  <p className="mt-2 text-sm text-white/70">{p.text}</p>
                 </motion.div>
               );
             })}
           </motion.div>
           <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/#builder" className="inline-flex items-center justify-center gap-2 rounded-full bg-feather px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-gold/60">
+            <Link to="/#builder" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-6 py-3.5 text-sm font-semibold text-navy-900">
               <Sparkles className="h-4 w-4" /> Build a trip around these stays
             </Link>
-            <a href={whatsappLink('Hello Sasoba Travels! Can you recommend luxury stays for my trip?')} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/35 px-6 py-3.5 text-sm font-semibold text-navy-900 hover:border-gold hover:text-gold">
+            <a href={whatsappLink('Hello Sasoba Travels! Can you recommend luxury stays for my trip?')} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white hover:border-sun hover:text-sun">
               <WhatsAppIcon className="h-4 w-4" /> Ask for recommendations
             </a>
           </div>

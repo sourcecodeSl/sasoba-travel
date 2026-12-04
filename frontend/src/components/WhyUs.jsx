@@ -8,9 +8,9 @@ import CountUp from './ui/CountUp.jsx';
 
 export default function WhyUs() {
   return (
-    <section id="why" className="relative overflow-hidden bg-white py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-cyan/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-gold-soft/40 blur-3xl" />
+    <section id="why" className="relative overflow-hidden bg-porcelain py-24 sm:py-32">
+      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-emerald/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-sun/15 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -31,8 +31,8 @@ export default function WhyUs() {
             const Icon = getIcon(item.icon);
             return (
               <motion.li key={item.title} variants={fadeUp} className="[perspective:1000px]">
-                <TiltCard className="gold-frame group h-full overflow-hidden rounded-3xl bg-white p-7 shadow-[0_10px_40px_-20px_rgb(16_44_107/0.2)] transition-shadow duration-500 hover:shadow-luxe">
-                  <div className="absolute inset-0 bg-gradient-to-br from-gold-pale via-white to-white opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <TiltCard className="group h-full overflow-hidden rounded-3xl border border-navy-900/5 bg-white p-7 shadow-[0_10px_40px_-20px_rgb(8_22_51/0.25)] transition-shadow duration-500 hover:shadow-luxe">
+                  <div className="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-teal opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                   <div className="relative [transform:translateZ(40px)]">
                     <motion.div
                       whileHover={{ rotate: [0, -8, 8, 0] }}
@@ -42,17 +42,17 @@ export default function WhyUs() {
                       <span className="absolute inset-0 rounded-2xl bg-feather opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-80" />
                       <Icon className="relative h-6 w-6" />
                     </motion.div>
-                    <h3 className="mt-6 font-display text-2xl leading-tight font-semibold text-navy-900 uppercase">
+                    <h3 className="mt-6 font-display text-2xl leading-tight font-semibold text-navy-900 transition-colors duration-500 group-hover:text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-navy-800/70">
+                    <p className="mt-3 text-sm leading-relaxed text-navy-800/70 transition-colors duration-500 group-hover:text-white/75">
                       {item.text}
                     </p>
-                    <div className="mt-6 flex items-baseline gap-2 border-t border-gold/35 pt-5">
+                    <div className="mt-6 flex items-baseline gap-2 border-t border-navy-900/10 pt-5 transition-colors group-hover:border-white/15">
                       <span className="text-feather font-display text-3xl font-bold">
                         <CountUp value={item.stat} />
                       </span>
-                      <span className="text-xs uppercase tracking-widest text-navy-800/50">
+                      <span className="text-xs uppercase tracking-widest text-navy-800/50 transition-colors duration-500 group-hover:text-white/60">
                         {item.statLabel}
                       </span>
                     </div>

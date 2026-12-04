@@ -8,7 +8,7 @@ import { fadeUp, stagger } from '../ui/Reveal.jsx';
 // Mock feed — connect the Instagram Graph API (or a widget like Behold/EmbedSocial) for live posts.
 export default function InstagramGrid() {
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-porcelain py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading

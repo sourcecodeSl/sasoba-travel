@@ -20,14 +20,15 @@ const SEA = ['mirissa', 'trincomalee', 'kalpitiya'];
 function ParkCard({ d, i }) {
   return (
     <motion.div variants={fadeUp} className={i === 0 ? 'sm:col-span-2 sm:row-span-2' : ''}>
-      <Link to={`/destinations/${d.slug}`} className="gold-frame group relative flex h-full min-h-72 overflow-hidden rounded-[1.75rem]">
+      <Link to={`/destinations/${d.slug}`} className="group relative flex h-full min-h-72 overflow-hidden rounded-[1.75rem]">
         <SmartImage src={d.image} alt={d.name} className="absolute inset-0 h-full w-full transition-transform duration-[1.4s] group-hover:scale-110" />
-        <div className="relative m-3 mt-auto w-full rounded-2xl border border-gold/40 bg-white/92 p-5 backdrop-blur">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">{d.tagline}</p>
-          <h3 className={`mt-1 font-display font-semibold text-navy-900 uppercase ${i === 0 ? 'text-3xl' : 'text-xl'}`}>{d.name}</h3>
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
+        <div className="relative mt-auto w-full p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sun">{d.tagline}</p>
+          <h3 className={`mt-1 font-display font-semibold text-white ${i === 0 ? 'text-4xl' : 'text-2xl'}`}>{d.name}</h3>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {(PARK_SPECIES[d.slug] || []).map((s) => (
-              <span key={s} className="rounded-full bg-gold-pale px-2.5 py-1 text-[11px] text-navy-900">{s}</span>
+              <span key={s} className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] text-white backdrop-blur">{s}</span>
             ))}
           </div>
         </div>
@@ -45,7 +46,7 @@ const CAL_GRID = 'grid px-4 sm:grid-cols-[13rem_1fr] sm:gap-4 sm:px-6';
 function WildlifeCalendar() {
   const [month, setMonth] = useState(new Date().getMonth() + 1);
   return (
-    <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-luxe ring-1 ring-gold/35">
+    <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-luxe ring-1 ring-navy-900/5">
       {/* Highlight band behind the selected month, running the full height */}
       <div aria-hidden className={`pointer-events-none absolute inset-0 ${CAL_GRID}`}>
         <div className="hidden sm:block" />
@@ -71,7 +72,7 @@ function WildlifeCalendar() {
               aria-label={m}
               className={`relative rounded-full py-2 text-center text-xs font-semibold sm:text-sm ${month === i + 1 ? 'text-navy-900' : 'text-navy-800/55 hover:text-navy-900'}`}
             >
-              {month === i + 1 && <motion.span layoutId="cal-month" className="absolute inset-0 rounded-full bg-gold-pale ring-1 ring-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+              {month === i + 1 && <motion.span layoutId="cal-month" className="absolute inset-0 rounded-full bg-sun" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
               <span className="relative hidden lg:inline">{m}</span>
               <span className="relative lg:hidden">{m[0]}</span>
             </button>
@@ -87,7 +88,7 @@ function WildlifeCalendar() {
               <div className="flex items-center gap-3">
                 <motion.span
                   animate={{ scale: good ? 1 : 0.6, opacity: good ? 1 : 0.35 }}
-                  className={`h-3 w-3 shrink-0 rounded-full ${good ? 'bg-cyan shadow-[0_0_0_4px_rgb(34_184_220/0.2)]' : 'bg-navy-900/30'}`}
+                  className={`h-3 w-3 shrink-0 rounded-full ${good ? 'bg-emerald shadow-[0_0_0_4px_rgb(34_184_220/0.2)]' : 'bg-navy-900/30'}`}
                 />
                 <div className="min-w-0">
                   <p className={`truncate font-semibold transition-colors ${good ? 'text-navy-900' : 'text-navy-800/45'}`}>{row.species}</p>
@@ -103,7 +104,7 @@ function WildlifeCalendar() {
                       key={m}
                       title={`${m}${on ? ' (good)' : ''}`}
                       className={`h-2.5 rounded-full transition-all duration-300 ${
-                        on ? (current ? 'scale-y-150 bg-gold ring-2 ring-gold-soft' : 'bg-feather') : current ? 'bg-navy-900/20' : 'bg-navy-900/[0.07]'
+                        on ? (current ? 'scale-y-150 bg-sun ring-2 ring-sun/40' : 'bg-feather') : current ? 'bg-navy-900/20' : 'bg-navy-900/[0.07]'
                       }`}
                     />
                   );
@@ -135,9 +136,9 @@ export default function SafariPage() {
       >
         <div className="grid max-w-xl grid-cols-3 gap-4">
           {[['26', 'National parks'], ['34', 'Endemic birds'], ['100%', 'Private jeeps']].map(([n, l]) => (
-            <div key={l} className="glass rounded-2xl p-4 text-navy-900">
+            <div key={l} className="glass rounded-2xl p-4 text-white">
               <p className="text-feather font-display text-3xl font-bold"><CountUp value={n} /></p>
-              <p className="text-xs text-navy-900/80">{l}</p>
+              <p className="text-xs text-white/70">{l}</p>
             </div>
           ))}
         </div>
@@ -165,7 +166,7 @@ export default function SafariPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-y border-gold/30 bg-cream py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-navy-900 py-20 sm:py-28">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading dark eyebrow="At sea" title="Whales, dolphins" accent="& coral reefs" />
           <motion.div variants={stagger(0.12)} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-14 grid gap-5 md:grid-cols-3">
@@ -181,7 +182,7 @@ export default function SafariPage() {
             {SAFARI_EXPERIENCES.map((e) => {
               const Icon = getIcon(e.icon);
               return (
-                <motion.div key={e.title} variants={fadeUp} whileHover={{ y: -6 }} className="rounded-3xl bg-white p-7 ring-1 ring-gold/35 transition-shadow hover:shadow-luxe">
+                <motion.div key={e.title} variants={fadeUp} whileHover={{ y: -6 }} className="rounded-3xl bg-white p-7 ring-1 ring-navy-900/5 transition-shadow hover:shadow-luxe">
                   <span className="bg-feather grid h-12 w-12 place-items-center rounded-2xl text-white"><Icon className="h-6 w-6" /></span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{e.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-navy-800/65">{e.text}</p>
@@ -193,7 +194,7 @@ export default function SafariPage() {
       </section>
 
       {journeys.length > 0 && (
-        <section className="border-y border-gold/30 bg-cream py-20">
+        <section className="bg-navy-950 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading dark align="left" eyebrow="Wildlife journeys" title="Ready-made" accent="safari routes" />
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

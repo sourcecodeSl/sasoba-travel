@@ -9,10 +9,10 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 function Field({ icon: Icon, label, children, className = '' }) {
   return (
-    <div className={`relative flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-4 py-3 transition hover:bg-gold-pale/60 ${className}`}>
-      <Icon className="h-5 w-5 shrink-0 text-gold" />
+    <div className={`relative flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-4 py-3 transition hover:bg-white/5 ${className}`}>
+      <Icon className="h-5 w-5 shrink-0 text-sun" />
       <div className="min-w-0 flex-1">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-navy-900/50">{label}</span>
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{label}</span>
         {children}
       </div>
     </div>
@@ -65,7 +65,7 @@ function DestinationCombobox({ value, onChange }) {
         role="combobox"
         aria-expanded={open}
         aria-autocomplete="list"
-        className="w-full truncate bg-transparent text-sm font-medium text-navy-900 placeholder:text-navy-900/45 focus:outline-none"
+        className="w-full truncate bg-transparent text-sm font-medium text-white placeholder:text-white/60 focus:outline-none"
       />
       <AnimatePresence>
         {open && matches.length > 0 && (
@@ -82,9 +82,9 @@ function DestinationCombobox({ value, onChange }) {
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => pick(d)}
-                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-navy-900/80 hover:bg-gold-pale hover:text-navy-900"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-white/80 hover:bg-white/10 hover:text-white"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-gold" />
+                  <MapPin className="h-3.5 w-3.5 text-emerald" />
                   {d}
                 </button>
               </li>
@@ -98,18 +98,18 @@ function DestinationCombobox({ value, onChange }) {
 
 function Counter({ label, sub, value, min, onChange }) {
   const btn =
-    'grid h-8 w-8 place-items-center rounded-full border border-gold/40 text-navy-900 transition hover:border-gold disabled:opacity-30';
+    'grid h-8 w-8 place-items-center rounded-full border border-white/20 text-white transition hover:border-sun disabled:opacity-30';
   return (
     <div className="flex items-center justify-between gap-6 py-2">
       <div>
-        <p className="text-sm font-medium text-navy-900">{label}</p>
-        <p className="text-xs text-navy-900/50">{sub}</p>
+        <p className="text-sm font-medium text-white">{label}</p>
+        <p className="text-xs text-white/50">{sub}</p>
       </div>
       <div className="flex items-center gap-3">
         <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)} className={btn}>
           <Minus className="h-3.5 w-3.5" />
         </button>
-        <span className="w-4 text-center text-sm font-semibold text-navy-900">{value}</span>
+        <span className="w-4 text-center text-sm font-semibold text-white">{value}</span>
         <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= 12} onClick={() => onChange(value + 1)} className={btn}>
           <Plus className="h-3.5 w-3.5" />
         </button>
@@ -128,7 +128,7 @@ function GuestsPicker({ adults, childCount, onChange }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full truncate text-left text-sm font-medium text-navy-900"
+        className="w-full truncate text-left text-sm font-medium text-white"
       >
         {adults} adult{adults > 1 ? 's' : ''}
         {childCount > 0 && `, ${childCount} child${childCount > 1 ? 'ren' : ''}`}
@@ -168,7 +168,7 @@ export default function SearchWidget({ onSearch }) {
     onSearch?.(form);
   };
 
-  const dateInput = 'w-full min-w-0 bg-transparent text-sm font-medium text-navy-900 [color-scheme:light] focus:outline-none';
+  const dateInput = 'w-full min-w-0 bg-transparent text-sm font-medium text-white [color-scheme:dark] focus:outline-none';
 
   return (
     <motion.form
@@ -181,23 +181,23 @@ export default function SearchWidget({ onSearch }) {
       <Field icon={MapPin} label="Destination">
         <DestinationCombobox value={form.destination} onChange={(v) => set('destination', v)} />
       </Field>
-      <span className="hidden h-10 w-px bg-gold/30 lg:block" />
+      <span className="hidden h-10 w-px bg-white/10 lg:block" />
       <Field icon={Compass} label="Travel style">
         <select
           value={form.style}
           onChange={(e) => set('style', e.target.value)}
           aria-label="Travel style"
-          className="w-full cursor-pointer appearance-none truncate bg-transparent text-sm font-medium text-navy-900 focus:outline-none"
+          className="w-full cursor-pointer appearance-none truncate bg-transparent text-sm font-medium text-white focus:outline-none"
         >
-          <option value="">Any style</option>
+          <option value="" className="bg-navy-900">Any style</option>
           {TRAVEL_STYLES.map((s) => (
-            <option key={s} value={s}>
+            <option key={s} value={s} className="bg-navy-900">
               {s}
             </option>
           ))}
         </select>
       </Field>
-      <span className="hidden h-10 w-px bg-gold/30 lg:block" />
+      <span className="hidden h-10 w-px bg-white/10 lg:block" />
       <Field icon={CalendarDays} label="Dates" className="lg:flex-[1.5]">
         <div className="flex items-center gap-2">
           <input
@@ -211,7 +211,7 @@ export default function SearchWidget({ onSearch }) {
             }}
             className={dateInput}
           />
-          <span className="text-gold">→</span>
+          <span className="text-white/40">→</span>
           <input
             type="date"
             aria-label="Departure date"
@@ -222,7 +222,7 @@ export default function SearchWidget({ onSearch }) {
           />
         </div>
       </Field>
-      <span className="hidden h-10 w-px bg-gold/30 lg:block" />
+      <span className="hidden h-10 w-px bg-white/10 lg:block" />
       <Field icon={Users} label="Guests">
         <GuestsPicker adults={form.adults} childCount={form.children} onChange={set} />
       </Field>
@@ -230,7 +230,7 @@ export default function SearchWidget({ onSearch }) {
         type="submit"
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
-        className="flex items-center justify-center gap-2 rounded-2xl sm:col-span-2 bg-feather px-7 py-4 text-sm font-semibold whitespace-nowrap text-white ring-1 ring-gold/60 shadow-glow lg:rounded-full"
+        className="flex items-center justify-center gap-2 rounded-2xl sm:col-span-2 bg-gradient-to-r from-gold to-sunset px-7 py-4 text-sm font-semibold whitespace-nowrap text-navy-900 shadow-glow lg:rounded-full"
       >
         <Search className="h-4 w-4" />
         {t('search.cta')}

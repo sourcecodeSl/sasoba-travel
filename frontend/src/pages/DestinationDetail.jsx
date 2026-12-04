@@ -45,12 +45,12 @@ export default function DestinationDetail() {
       >
         <div className="flex flex-wrap gap-2">
           {d.unesco && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-sheen px-3 py-1.5 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-xs font-semibold text-navy-900">
               <Award className="h-3.5 w-3.5" /> UNESCO World Heritage
             </span>
           )}
           {d.categories.map((c) => (
-            <span key={c} className="glass rounded-full px-3 py-1.5 text-xs font-medium text-navy-900">{c}</span>
+            <span key={c} className="glass rounded-full px-3 py-1.5 text-xs font-medium text-white">{c}</span>
           ))}
         </div>
       </PageHero>
@@ -67,7 +67,7 @@ export default function DestinationDetail() {
               <h2 className="font-display text-3xl font-semibold">Highlights</h2>
               <motion.ul variants={stagger(0.08)} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-6 grid gap-3 sm:grid-cols-2">
                 {d.highlights.map((h) => (
-                  <motion.li key={h} variants={fadeUp} className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-gold/35">
+                  <motion.li key={h} variants={fadeUp} className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-navy-900/5">
                     <span className="bg-feather mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-white">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
@@ -83,7 +83,7 @@ export default function DestinationDetail() {
                 <h2 className="font-display text-3xl font-semibold">What you might see</h2>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {species.map((s) => (
-                    <span key={s} className="rounded-full border border-gold/40 bg-gold-pale px-4 py-2 text-sm font-medium text-navy-900">{s}</span>
+                    <span key={s} className="rounded-full bg-emerald/10 px-4 py-2 text-sm font-medium text-emerald">{s}</span>
                   ))}
                 </div>
               </Reveal>
@@ -101,11 +101,11 @@ export default function DestinationDetail() {
                     key={e.title}
                     variants={fadeUp}
                     whileHover={{ y: -6 }}
-                    className="gold-frame rounded-3xl bg-white p-6 text-navy-900 shadow-luxe"
+                    className="rounded-3xl bg-navy-900 p-6 text-white shadow-luxe"
                   >
-                    <span className="font-display text-4xl text-gold/80">0{i + 1}</span>
+                    <span className="font-display text-4xl text-sun/80">0{i + 1}</span>
                     <h3 className="mt-3 font-display text-xl font-semibold">{e.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-navy-900/80">{e.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{e.text}</p>
                   </motion.div>
                 ))}
               </motion.div>
@@ -115,7 +115,7 @@ export default function DestinationDetail() {
 
           {/* Sticky facts panel */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal className="rounded-[2rem] bg-white p-6 shadow-luxe ring-1 ring-gold/35 sm:p-8">
+            <Reveal className="rounded-[2rem] bg-white p-6 shadow-luxe ring-1 ring-navy-900/5 sm:p-8">
               <h2 className="font-display text-2xl font-semibold">Plan your visit</h2>
               <dl className="mt-6 space-y-4">
                 {facts.map(({ icon: Icon, label, value }) => (
@@ -141,7 +141,7 @@ export default function DestinationDetail() {
               <button
                 type="button"
                 onClick={() => setEnquire(true)}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-feather px-5 py-3.5 text-sm font-semibold text-white ring-1 ring-gold/60 shadow-glow transition hover:brightness-110"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-5 py-3.5 text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-110"
               >
                 <Send className="h-4 w-4" /> Plan a trip here
               </button>
@@ -149,7 +149,7 @@ export default function DestinationDetail() {
                 href={whatsappLink(`Hello Sasoba Travels! I'd love to include ${d.name} in my Sri Lanka trip.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-emerald px-5 py-3.5 text-sm font-semibold text-white transition hover:brightness-110"
               >
                 <WhatsAppIcon className="h-4 w-4" /> Add {d.name.split(' (')[0]} to my trip
               </a>
@@ -162,7 +162,7 @@ export default function DestinationDetail() {
       </section>
 
       {journeys.length > 0 && (
-        <section className="border-y border-gold/30 bg-cream py-20">
+        <section className="bg-navy-950 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading dark align="left" eyebrow="Journeys" title={`Journeys featuring`} accent={d.name.split(' (')[0]} />
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

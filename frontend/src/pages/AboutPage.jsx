@@ -48,12 +48,12 @@ export default function AboutPage() {
       </section>
 
       {/* Numbers */}
-      <section className="border-y border-gold/30 bg-cream py-16">
+      <section className="bg-navy-950 py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {WHY_US.map((w) => (
             <Reveal key={w.title} className="text-center">
               <p className="text-feather font-display text-5xl font-bold"><CountUp value={w.stat} /></p>
-              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-navy-900/70">{w.statLabel}</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-white/60">{w.statLabel}</p>
             </Reveal>
           ))}
         </div>
@@ -67,7 +67,7 @@ export default function AboutPage() {
             {ABOUT_VALUES.map((v) => {
               const Icon = getIcon(v.icon);
               return (
-                <motion.div key={v.title} variants={fadeUp} whileHover={{ y: -6 }} className="rounded-3xl bg-white p-7 ring-1 ring-gold/35 transition-shadow hover:shadow-luxe">
+                <motion.div key={v.title} variants={fadeUp} whileHover={{ y: -6 }} className="rounded-3xl bg-white p-7 ring-1 ring-navy-900/5 transition-shadow hover:shadow-luxe">
                   <span className="bg-feather grid h-12 w-12 place-items-center rounded-2xl text-white"><Icon className="h-6 w-6" /></span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-navy-800/65">{v.text}</p>
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 transition={{ delay: 0.2 + i * 0.15, duration: 0.6 }}
                 className="relative text-center"
               >
-                <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-gold bg-white font-display text-2xl text-gold ring-8 ring-white">{i + 1}</span>
+                <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-navy-900 font-display text-2xl text-sun ring-8 ring-porcelain">{i + 1}</span>
                 <h3 className="mt-5 font-display text-xl font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm text-navy-800/65">{s.text}</p>
               </motion.li>
@@ -110,26 +110,26 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="border-y border-gold/30 bg-cream py-20 sm:py-28">
+      <section className="bg-navy-900 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading dark eyebrow="Our people" title="The team" accent="behind your journey" />
           <motion.div variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ABOUT_TEAM.map((t) => {
               const Icon = getIcon(t.icon);
               return (
-                <motion.div key={t.role} variants={fadeUp} whileHover={{ y: -6 }} className="gold-frame rounded-3xl bg-white p-7 text-navy-900">
-                  <Icon className="h-8 w-8 text-gold" />
+                <motion.div key={t.role} variants={fadeUp} whileHover={{ y: -6 }} className="glass rounded-3xl p-7 text-white">
+                  <Icon className="h-8 w-8 text-sun" />
                   <h3 className="mt-5 font-display text-2xl font-semibold">{t.role}</h3>
-                  <p className="mt-2 text-sm text-navy-900/80">{t.text}</p>
+                  <p className="mt-2 text-sm text-white/70">{t.text}</p>
                 </motion.div>
               );
             })}
           </motion.div>
-          <Reveal className="mx-auto mt-14 flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-gold/35 bg-gold-pale/60 p-6 text-center text-sm text-navy-900/80 sm:flex-row sm:text-left">
-            <BadgeCheck className="h-10 w-10 shrink-0 text-gold" />
+          <Reveal className="mx-auto mt-14 flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-white/10 bg-white/5 p-6 text-center text-sm text-white/70 sm:flex-row sm:text-left">
+            <BadgeCheck className="h-10 w-10 shrink-0 text-emerald" />
             <p>
               Licensed by the Sri Lanka Tourism Development Authority. Visit us at {CONTACT.address} or write to{' '}
-              <a href={`mailto:${CONTACT.email}`} className="text-gold hover:underline">{CONTACT.email}</a>.
+              <a href={`mailto:${CONTACT.email}`} className="text-sun hover:underline">{CONTACT.email}</a>.
             </p>
           </Reveal>
         </div>

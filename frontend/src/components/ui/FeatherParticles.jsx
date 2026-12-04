@@ -6,7 +6,7 @@ const rand = (seed) => {
   return x - Math.floor(x);
 };
 
-const COLORS = ['#0090b8', '#16449a', '#c9a557', '#0090b8'];
+const COLORS = ['#4cc9f0', '#3b74e8', '#22b8dc', '#0090b8'];
 
 /** Tiny peacock "eyes" drifting upward — ambient decoration for dark sections. */
 export default function FeatherParticles({ count = 18, className = '' }) {
@@ -27,7 +27,7 @@ export default function FeatherParticles({ count = 18, className = '' }) {
               left: `${left}%`,
               width: size,
               height: size * 1.35,
-              background: `radial-gradient(circle at 50% 42%, #c9a557 0 18%, #16449a 19% 32%, ${color} 33% 70%, transparent 71%)`,
+              background: `radial-gradient(circle at 50% 42%, #4cc9f0 0 18%, #1b3566 19% 32%, ${color} 33% 70%, transparent 71%)`,
               filter: 'blur(0.3px)',
             }}
             animate={{ y: [0, -900], x: [0, drift, 0], rotate: [0, 180], opacity: [0, 0.35, 0.35, 0] }}

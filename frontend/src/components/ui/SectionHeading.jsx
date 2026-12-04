@@ -20,8 +20,6 @@ function MaskedWords({ text, className = '', startIndex = 0 }) {
   ));
 }
 
-// `dark` is accepted for older callers but every section is light now.
-// eslint-disable-next-line no-unused-vars
 export default function SectionHeading({ eyebrow, title, accent, text, dark = false, align = 'center' }) {
   const alignment = align === 'center' ? 'mx-auto text-center items-center' : 'items-start text-left';
   const titleWords = title.split(' ').length;
@@ -29,7 +27,9 @@ export default function SectionHeading({ eyebrow, title, accent, text, dark = fa
   return (
     <Reveal className={`flex max-w-3xl flex-col gap-4 ${alignment}`}>
       <span
-        className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold"
+        className={`inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] ${
+          dark ? 'text-sun' : 'text-teal'
+        }`}
       >
         <motion.span
           className="h-px bg-current"
@@ -45,13 +45,15 @@ export default function SectionHeading({ eyebrow, title, accent, text, dark = fa
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-60px' }}
-        className="font-display text-4xl leading-[1.05] font-semibold text-balance text-navy-900 uppercase sm:text-5xl lg:text-6xl"
+        className={`font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl lg:text-6xl ${
+          dark ? 'text-white' : 'text-navy-900'
+        }`}
       >
         <MaskedWords text={title} />
         {accent && <MaskedWords text={accent} startIndex={titleWords} className="text-feather italic" />}
       </motion.h2>
       {text && (
-        <p className="max-w-2xl text-base text-pretty text-navy-800/70 sm:text-lg">{text}</p>
+        <p className={`max-w-2xl text-base text-pretty sm:text-lg ${dark ? 'text-white/70' : 'text-navy-800/70'}`}>{text}</p>
       )}
     </Reveal>
   );

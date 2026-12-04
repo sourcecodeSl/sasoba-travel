@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
  *   hover — lifts slightly when a parent `.group` is hovered
  * The mark is taller than wide, so it is centred inside the given box.
  */
-export default function PeacockLogo({ className = 'h-10 w-10', spin = false, hover = true, tone = 'color' }) {
+export default function PeacockLogo({ className = 'h-10 w-10', spin = false, hover = true, tone = 'light' }) {
   const src = tone === 'color' ? '/brand/sasoba-peacock.png' : '/brand/sasoba-peacock-light.png';
   return (
     <span className={`relative inline-grid shrink-0 place-items-center ${className}`}>
@@ -26,7 +26,7 @@ export default function PeacockLogo({ className = 'h-10 w-10', spin = false, hov
 }
 
 /** "Sasoba Travels" wordmark, taken from the official logo. */
-export function Wordmark({ size = 'md', className = '', tone = 'color' }) {
+export function Wordmark({ size = 'md', className = '', tone = 'light' }) {
   const src = tone === 'color' ? '/brand/sasoba-wordmark.png' : '/brand/sasoba-wordmark-light.png';
   const h = size === 'lg' ? 'h-14' : 'h-9';
   return <img src={src} alt="Sasoba Travels" draggable={false} className={`w-auto select-none ${h} ${className}`} />;

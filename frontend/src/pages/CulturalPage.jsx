@@ -41,17 +41,18 @@ export default function CulturalPage() {
       </section>
 
       {/* Festivals timeline */}
-      <section className="relative overflow-hidden border-y border-gold/30 bg-cream py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:px-8">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading dark align="left" eyebrow="Festivals" title="A year of" accent="celebration" text="Time your journey with one of the island’s great festivals." />
-            <Reveal className="gold-frame relative mt-10 overflow-hidden rounded-[2rem]">
+            <Reveal className="relative mt-10 overflow-hidden rounded-[2rem]">
               <SmartImage src={PERAHERA_IMAGE.image} alt="Esala Perahera, Kandy" className="aspect-square w-full" />
-              <p className="absolute bottom-10 left-5 rounded-full border border-gold/50 bg-white/90 px-4 py-1.5 font-display text-xl text-navy-900">Esala Perahera, Kandy</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 to-transparent" />
+              <p className="absolute bottom-10 left-5 font-display text-2xl text-white">Esala Perahera, Kandy</p>
               <PhotoCredit credit={PERAHERA_IMAGE.credit} className="absolute right-3 bottom-3" />
             </Reveal>
           </div>
-          <ol className="relative space-y-4 border-l border-gold/35 pl-8">
+          <ol className="relative space-y-4 border-l border-white/15 pl-8">
             {FESTIVALS.map((f, i) => (
               <motion.li
                 key={f.id ?? f.name}
@@ -61,7 +62,7 @@ export default function CulturalPage() {
                 transition={{ duration: 0.6, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
-                <span className="bg-feather absolute top-6 -left-[39px] h-3.5 w-3.5 rounded-full ring-4 ring-white" />
+                <span className="bg-feather absolute top-6 -left-[39px] h-3.5 w-3.5 rounded-full ring-4 ring-navy-950" />
                 <FestivalCard f={f} />
               </motion.li>
             ))}
@@ -78,12 +79,12 @@ export default function CulturalPage() {
             ))}
           </motion.div>
 
-          <Reveal className="mx-auto mt-16 max-w-3xl gold-frame rounded-[2rem] bg-white p-8 text-navy-900 sm:p-10">
+          <Reveal className="mx-auto mt-16 max-w-3xl rounded-[2rem] bg-navy-900 p-8 text-white sm:p-10">
             <h3 className="font-display text-3xl font-semibold">Temple etiquette</h3>
-            <p className="mt-2 text-sm text-navy-900/70">A few simple courtesies that locals greatly appreciate.</p>
+            <p className="mt-2 text-sm text-white/60">A few simple courtesies that locals greatly appreciate.</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {ETIQUETTE.map((t) => (
-                <li key={t} className="flex gap-2 text-sm text-navy-900/85"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {t}</li>
+                <li key={t} className="flex gap-2 text-sm text-white/80"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /> {t}</li>
               ))}
             </ul>
           </Reveal>
@@ -91,7 +92,7 @@ export default function CulturalPage() {
       </section>
 
       {journeys.length > 0 && (
-        <section className="border-y border-gold/30 bg-cream py-20">
+        <section className="bg-navy-950 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading dark align="left" eyebrow="Cultural journeys" title="Journeys through" accent="history" />
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

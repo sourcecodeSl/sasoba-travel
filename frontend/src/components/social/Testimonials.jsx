@@ -14,7 +14,7 @@ function StoryModal({ story, onClose }) {
     <AnimatePresence>
       {story && (
         <motion.div
-          className="fixed inset-0 z-[70] grid place-items-center bg-navy-900/30 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] grid place-items-center bg-navy-950/85 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -28,17 +28,17 @@ function StoryModal({ story, onClose }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-3xl border border-gold/50 bg-white shadow-luxe"
+            className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-3xl bg-black shadow-luxe"
           >
             {story.video ? (
               <video src={story.video} poster={story.image} controls autoPlay className="h-full w-full object-cover" />
             ) : (
               <>
                 <SmartImage src={story.image} alt="" className="h-full w-full" />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-white via-white/85 to-transparent p-6 sm:p-10">
-                  <Quote className="h-8 w-8 text-gold" />
-                  <p className="mt-3 font-display text-2xl leading-snug text-navy-900 sm:text-3xl">“{story.quote}”</p>
-                  <p className="mt-4 text-sm text-navy-900/65">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent p-6 sm:p-10">
+                  <Quote className="h-8 w-8 text-sun" />
+                  <p className="mt-3 font-display text-2xl leading-snug text-white sm:text-3xl">“{story.quote}”</p>
+                  <p className="mt-4 text-sm text-white/70">
                     {story.flag} {story.name} · {story.trip}
                   </p>
                 </div>
@@ -49,7 +49,7 @@ function StoryModal({ story, onClose }) {
               onClick={onClose}
               aria-label="Close story"
               autoFocus
-              className="glass absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full text-navy-900"
+              className="glass absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -75,10 +75,11 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="stories" className="relative overflow-hidden bg-cream py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(231_212_166/0.45),transparent_60%)]" />
+    <section id="stories" className="relative overflow-hidden bg-navy-900 py-24 sm:py-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(34_184_220/0.18),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          dark
           eyebrow="Traveller Stories"
           title="Told by those who"
           accent="flew with us"
@@ -116,7 +117,7 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-6">
-          <button type="button" onClick={prev} aria-label="Previous story" className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 bg-white text-navy-900 transition hover:border-gold hover:text-gold">
+          <button type="button" onClick={prev} aria-label="Previous story" className="grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white transition hover:border-sun hover:text-sun">
             <ChevronLeft className="h-5 w-5" />
           </button>
           <div className="flex gap-2">
@@ -126,11 +127,11 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`Show story ${i + 1}`}
-                className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-gold' : 'w-2 bg-navy-900/20 hover:bg-navy-900/40'}`}
+                className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-sun' : 'w-2 bg-white/30 hover:bg-white/60'}`}
               />
             ))}
           </div>
-          <button type="button" onClick={next} aria-label="Next story" className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 bg-white text-navy-900 transition hover:border-gold hover:text-gold">
+          <button type="button" onClick={next} aria-label="Next story" className="grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white transition hover:border-sun hover:text-sun">
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>

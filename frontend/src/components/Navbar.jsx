@@ -38,12 +38,12 @@ export default function Navbar() {
     >
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${
-          scrolled ? 'glass-dark shadow-luxe' : 'glass shadow-sm'
+          scrolled ? 'glass-dark shadow-luxe' : 'glass'
         }`}
       >
         <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Sasoba Travels home">
-          <PeacockLogo tone="color" className="-my-1 h-12 w-6" />
-          <Wordmark tone="color" />
+          <PeacockLogo className="-my-1 h-12 w-6 drop-shadow-[0_4px_12px_rgb(0_0_0/0.35)]" />
+          <Wordmark />
         </Link>
 
         <ul className="hidden items-center gap-0.5 xl:flex">
@@ -52,7 +52,7 @@ export default function Navbar() {
               <NavLink
                 to={link.to}
                 className={({ isActive }) =>
-                  `relative block rounded-full px-2.5 py-2 text-[13px] font-medium whitespace-nowrap transition ${isActive ? 'text-navy-900' : 'text-navy-900/70 hover:text-navy-900'}`
+                  `relative block rounded-full px-2.5 py-2 text-[13px] font-medium whitespace-nowrap transition ${isActive ? 'text-white' : 'text-white/75 hover:text-white'}`
                 }
               >
                 {({ isActive }) => (
@@ -60,12 +60,12 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 rounded-full bg-gold-pale ring-1 ring-gold/40"
+                        className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/15"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
                     <span className="relative">{t(link.key)}</span>
-                    {isActive && <motion.span layoutId="nav-dot" className="bg-gold absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full" />}
+                    {isActive && <motion.span layoutId="nav-dot" className="bg-feather absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full" />}
                   </>
                 )}
               </NavLink>
@@ -83,7 +83,7 @@ export default function Navbar() {
               as="button"
               type="button"
               onClick={() => navigate('/#builder')}
-              className="bg-feather px-5 py-2.5 text-sm whitespace-nowrap text-white ring-1 ring-gold/60 shadow-glow"
+              className="bg-gradient-to-r from-gold to-sunset px-5 py-2.5 text-sm whitespace-nowrap text-navy-900 shadow-glow"
             >
               <Sparkles className="h-4 w-4" />
               <span className="2xl:hidden">Plan My Trip</span>
@@ -95,7 +95,7 @@ export default function Navbar() {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="rounded-full p-2 text-navy-900 transition hover:bg-gold-pale xl:hidden"
+            className="rounded-full p-2 text-white transition hover:bg-white/10 xl:hidden"
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -109,7 +109,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="glass-dark mx-auto mt-3 max-h-[calc(100dvh-6rem)] max-w-7xl overflow-y-auto rounded-3xl p-6 shadow-luxe xl:hidden"
+            className="glass-dark mx-auto mt-3 max-h-[calc(100dvh-6rem)] !bg-navy-950/95 max-w-7xl overflow-y-auto rounded-3xl p-6 shadow-luxe xl:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, i) => (
@@ -123,7 +123,7 @@ export default function Navbar() {
                     to={link.to}
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-xl px-3 py-3 font-display text-2xl transition hover:bg-gold-pale hover:text-gold ${isActive ? 'text-gold' : 'text-navy-900'}`
+                      `block rounded-xl px-3 py-3 font-display text-2xl transition hover:bg-white/5 hover:text-sun ${isActive ? 'text-sun' : 'text-white/90'}`
                     }
                   >
                     {t(link.key)}
@@ -131,14 +131,14 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gold/30 pt-4 sm:hidden">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 sm:hidden">
               <Dropdown label="Currency" icon={Wallet} value={currency} options={currencyOptions} onChange={setCurrency} align="left" />
               <Dropdown label="Language" icon={Globe} value={language} options={languageOptions} onChange={setLanguage} align="left" />
             </div>
             <Link
               to="/#builder"
               onClick={() => setMenuOpen(false)}
-              className="bg-feather mt-4 flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white ring-1 ring-gold/60 md:hidden"
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-5 py-3 text-sm font-semibold text-navy-900 md:hidden"
             >
               <Sparkles className="h-4 w-4" />
               {t('cta.plan')}

@@ -28,32 +28,32 @@ function OptionCard({ selected, onClick, icon: Icon, title, text, multi }) {
       whileTap={{ scale: 0.98 }}
       className={`relative flex h-full flex-col items-start gap-3 rounded-2xl border p-5 text-left transition ${
         selected
-          ? 'border-gold bg-gold-pale text-navy-900 shadow-glow'
-          : 'border-gold/30 bg-white text-navy-900 hover:border-gold'
+          ? 'border-sun bg-gradient-to-br from-navy-900 to-navy-800 text-white shadow-glow'
+          : 'border-navy-900/10 bg-white text-navy-900 hover:border-teal/50'
       }`}
     >
       <span
         className={`absolute top-4 right-4 grid h-6 w-6 place-items-center border transition ${multi ? 'rounded-md' : 'rounded-full'} ${
-          selected ? 'border-gold bg-gold text-white' : 'border-gold/40'
+          selected ? 'border-sun bg-sun text-navy-900' : 'border-navy-900/20'
         }`}
       >
         {selected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
       </span>
       {Icon && (
-        <span className={`grid h-12 w-12 place-items-center rounded-xl ${selected ? 'bg-feather text-white' : 'bg-cyan/10 text-cyan'}`}>
+        <span className={`grid h-12 w-12 place-items-center rounded-xl ${selected ? 'bg-feather text-white' : 'bg-teal/10 text-teal'}`}>
           <Icon className="h-6 w-6" />
         </span>
       )}
       <span className="font-display text-xl font-semibold">{title}</span>
-      {text && <span className={`text-sm text-navy-800/60`}>{text}</span>}
+      {text && <span className={`text-sm ${selected ? 'text-white/70' : 'text-navy-800/60'}`}>{text}</span>}
     </motion.button>
   );
 }
 
 function Stepper({ label, value, min, onChange }) {
-  const btn = 'grid h-9 w-9 place-items-center rounded-full border border-gold/40 transition hover:border-gold disabled:opacity-30';
+  const btn = 'grid h-9 w-9 place-items-center rounded-full border border-navy-900/15 transition hover:border-teal disabled:opacity-30';
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl bg-white px-4 py-3 ring-1 ring-gold/30">
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-white px-4 py-3 ring-1 ring-navy-900/10">
       <span className="text-sm font-medium">{label}</span>
       <div className="flex items-center gap-3">
         <button type="button" aria-label={`Fewer ${label}`} className={btn} disabled={value <= min} onClick={() => onChange(value - 1)}>
@@ -108,8 +108,8 @@ export default function TripBuilder() {
     : '';
 
   return (
-    <section id="builder" className="relative overflow-hidden bg-white py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute -top-20 left-1/4 h-80 w-80 rounded-full bg-gold-soft/30 blur-3xl" />
+    <section id="builder" className="relative overflow-hidden bg-cream py-24 sm:py-32">
+      <div aria-hidden className="pointer-events-none absolute -top-20 left-1/4 h-80 w-80 rounded-full bg-sunset/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Build Your Own Itinerary"
@@ -118,22 +118,22 @@ export default function TripBuilder() {
           text="Tell us what moves you. We’ll return a hand-crafted itinerary within 24 hours. No obligation, no templates."
         />
 
-        <Reveal className="mt-14 overflow-hidden gold-frame rounded-[2rem] bg-cream shadow-luxe">
+        <Reveal className="mt-14 overflow-hidden rounded-[2rem] bg-porcelain shadow-luxe ring-1 ring-navy-900/5">
           {/* Progress */}
-          <div className="border-b border-gold/30 bg-white px-6 py-5 sm:px-10">
+          <div className="border-b border-navy-900/5 bg-white px-6 py-5 sm:px-10">
             <ol className="flex items-center gap-2 sm:gap-4">
               {STEPS.map((label, i) => (
                 <li key={label} className="flex flex-1 items-center gap-2 sm:gap-3">
                   <span
                     className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold transition ${
-                      i < step ? 'bg-cyan text-white' : i === step ? 'bg-gold text-white' : 'bg-gold-pale text-navy-900/40'
+                      i < step ? 'bg-emerald text-white' : i === step ? 'bg-navy-900 text-sun' : 'bg-navy-900/5 text-navy-900/40'
                     }`}
                   >
                     {i < step ? <Check className="h-4 w-4" /> : i + 1}
                   </span>
                   <span className={`hidden text-sm font-medium md:block ${i === step ? 'text-navy-900' : 'text-navy-900/40'}`}>{label}</span>
                   {i < STEPS.length - 1 && (
-                    <span className="relative h-px flex-1 bg-gold/25">
+                    <span className="relative h-px flex-1 bg-navy-900/10">
                       <motion.span
                         className="bg-feather absolute inset-y-0 left-0"
                         animate={{ width: i < step ? '100%' : '0%' }}
@@ -229,8 +229,8 @@ export default function TripBuilder() {
                           ['Accommodation', labels.tier],
                           ['Travellers', travellersLabel],
                         ].map(([k, v]) => (
-                          <div key={k} className="rounded-2xl bg-white p-4 ring-1 ring-gold/30">
-                            <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">{k}</dt>
+                          <div key={k} className="rounded-2xl bg-white p-4 ring-1 ring-navy-900/5">
+                            <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-teal">{k}</dt>
                             <dd className="mt-1 font-medium">{v}</dd>
                           </div>
                         ))}
@@ -255,10 +255,10 @@ export default function TripBuilder() {
             </div>
 
             {/* Live estimate panel */}
-            <aside className="relative flex flex-col justify-between gap-6 overflow-hidden border-gold/30 bg-white p-6 text-navy-900 max-lg:border-t lg:border-l sm:p-8">
-              <div aria-hidden className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gold-soft/40 blur-3xl" />
+            <aside className="relative flex flex-col justify-between gap-6 overflow-hidden bg-navy-900 p-6 text-white sm:p-8">
+              <div aria-hidden className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-teal/30 blur-3xl" />
               <div className="relative">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-sun">
                   <Sparkles className="h-4 w-4" /> Instant estimate
                 </p>
                 <AnimatePresence mode="wait">
@@ -266,31 +266,31 @@ export default function TripBuilder() {
                     <motion.div key="est" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
                       <p className="mt-4 font-display text-4xl leading-tight font-semibold">
                         {formatPrice(estimate.low)}
-                        <span className="block text-2xl text-navy-900/55">to {formatPrice(estimate.high)}</span>
+                        <span className="block text-2xl text-white/60">to {formatPrice(estimate.high)}</span>
                       </p>
-                      <p className="mt-3 text-sm text-navy-900/60">
+                      <p className="mt-3 text-sm text-white/60">
                         ≈ {formatPrice(estimate.perPerson)} per traveller · {estimate.days} days, private chauffeur-guide included
                       </p>
                     </motion.div>
                   ) : (
-                    <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 text-sm text-navy-900/60">
+                    <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 text-sm text-white/60">
                       Choose your interests, duration and stay style to see an indicative budget for your group.
                     </motion.p>
                   )}
                 </AnimatePresence>
               </div>
-              <p className="relative text-[11px] leading-relaxed text-navy-900/45">
+              <p className="relative text-[11px] leading-relaxed text-white/40">
                 Estimates exclude international flights and are indicative only. Your final quote is tailored by a journey designer.
               </p>
             </aside>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-gold/30 bg-white px-6 py-4 sm:px-10">
+          <div className="flex items-center justify-between gap-4 border-t border-navy-900/5 bg-white px-6 py-4 sm:px-10">
             <button
               type="button"
               onClick={() => go(-1)}
               disabled={step === 0}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-gold-pale disabled:invisible"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-navy-900/5 disabled:invisible"
             >
               <ArrowLeft className="h-4 w-4" /> Back
             </button>
@@ -299,7 +299,7 @@ export default function TripBuilder() {
                 type="button"
                 onClick={() => go(1)}
                 disabled={!canContinue}
-                className="inline-flex items-center gap-2 bg-feather rounded-full px-6 py-3 text-sm font-semibold text-white ring-1 ring-gold/60 shadow-glow transition disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-6 py-3 text-sm font-semibold text-navy-900 shadow-glow transition disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
               >
                 Continue <ArrowRight className="h-4 w-4" />
               </button>
@@ -307,7 +307,7 @@ export default function TripBuilder() {
               <button
                 type="button"
                 onClick={() => setStep([0, -1])}
-                className="text-sm font-semibold text-royal hover:underline"
+                className="text-sm font-semibold text-teal hover:underline"
               >
                 Adjust my choices
               </button>

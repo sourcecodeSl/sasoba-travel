@@ -15,7 +15,7 @@ import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-navy-950" />}>
       <Routes>
         <Route path="admin/*" element={<AdminApp />} />
         <Route element={<Layout />}>
