@@ -1,19 +1,9 @@
 @import 'tailwindcss';
 
-/* Le Jour Serif: put the licensed font files in public/fonts/ (le-jour-serif.woff2 / .otf).
-   Until they are there, headings fall back to Cormorant Garamond. */
-@font-face {
-  font-family: 'Le Jour Serif';
-  src: local('Le Jour Serif'), local('LeJourSerif'), local('LeJourSerif-Regular'),
-    url('/fonts/le-jour-serif.woff2') format('woff2'), url('/fonts/le-jour-serif.otf') format('opentype');
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 @theme {
-  --font-display: 'Le Jour Serif', 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-brand: 'Le Jour Serif', 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-brand: 'Poppins', 'Inter', ui-sans-serif, sans-serif;
 
   /* Logo blues — used for text and accents on white */
   --color-navy-950: #0c2257;
