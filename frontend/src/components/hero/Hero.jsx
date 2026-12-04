@@ -25,7 +25,7 @@ export default function Hero({ onSearch }) {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section id="top" ref={ref} className="relative isolate z-10 flex min-h-[100svh] flex-col bg-navy-950">
+    <section id="top" ref={ref} className="relative isolate z-10 flex min-h-[100svh] flex-col bg-white">
       {/* Cinematic slideshow with slow Ken Burns zoom */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
       <motion.div style={{ y: bgY }} className="absolute inset-0">
@@ -52,9 +52,12 @@ export default function Hero({ onSearch }) {
       </div>
 
       {/* Legibility gradients */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/70 via-navy-950/30 to-navy-950/90" />
-      <FeatherParticles count={10} className="-z-10 opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_60%,rgb(0_144_184/0.35),transparent_60%)]" />
+      {/* White wash on the text side so the photo stays bright on the right */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/95 via-white/80 to-white/40 lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/0" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-white to-transparent" />
+      <FeatherParticles count={8} className="-z-10 opacity-40" />
+      {/* Gold hairline frame */}
+      <div aria-hidden className="pointer-events-none absolute inset-3 -z-10 rounded-[1.75rem] border border-gold/40 sm:inset-5" />
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -64,13 +67,13 @@ export default function Hero({ onSearch }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: INTRO_DELAY + 0.3, duration: 0.8 }}
-          className="mb-6 inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-sun backdrop-blur"
+          className="mb-6 inline-flex w-fit items-center gap-3 rounded-full border border-gold/50 bg-white/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold backdrop-blur"
         >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan" />
           {t('hero.eyebrow')}
         </motion.p>
 
-        <h1 className="max-w-4xl font-display text-5xl leading-[0.95] font-semibold text-white sm:text-7xl lg:text-8xl">
+        <h1 className="max-w-4xl font-display text-5xl leading-[0.95] font-semibold text-navy-900 uppercase sm:text-7xl lg:text-8xl">
           {[t('hero.title1'), t('hero.title2')].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <motion.span
@@ -89,7 +92,7 @@ export default function Hero({ onSearch }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: INTRO_DELAY + 0.75, duration: 0.9 }}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
+          className="mt-6 max-w-2xl text-base leading-relaxed text-navy-900/75 sm:text-lg"
         >
           {t('hero.subtitle')}
         </motion.p>
@@ -108,12 +111,12 @@ export default function Hero({ onSearch }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 text-white"
+            className="flex items-center gap-3 text-navy-900"
           >
-            <MapPin className="h-4 w-4 text-sun" />
+            <MapPin className="h-4 w-4 text-gold" />
             <div>
               <p className="text-sm font-semibold">{slide.place}</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-white/50">{slide.region}</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-navy-900/55">{slide.region}</p>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -127,12 +130,12 @@ export default function Hero({ onSearch }) {
                 aria-label={`Show ${s.place}`}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
-                className="relative h-1 w-10 overflow-hidden rounded-full bg-white/20"
+                className="relative h-1 w-10 overflow-hidden rounded-full bg-navy-900/15"
               >
                 {i === index && (
                   <motion.span
                     key={`${index}-${paused}`}
-                    className="absolute inset-y-0 left-0 bg-sun"
+                    className="absolute inset-y-0 left-0 bg-gold"
                     initial={{ width: paused ? '100%' : '0%' }}
                     animate={{ width: '100%' }}
                     transition={{ duration: paused ? 0 : SLIDE_MS / 1000, ease: 'linear' }}
@@ -145,7 +148,7 @@ export default function Hero({ onSearch }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white transition hover:border-sun hover:text-sun"
+            className="grid h-9 w-9 place-items-center rounded-full border border-gold/50 bg-white/80 text-navy-900 transition hover:border-gold hover:text-gold"
           >
             {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
           </button>
@@ -157,7 +160,7 @@ export default function Hero({ onSearch }) {
         aria-label="Scroll to content"
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2.2 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-white/60 hover:text-white md:block"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-gold hover:text-navy-900 md:block"
       >
         <ChevronDown className="h-6 w-6" />
       </motion.a>

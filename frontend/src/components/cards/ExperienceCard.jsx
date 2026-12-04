@@ -6,7 +6,7 @@ import { fadeUp } from '../ui/Reveal.jsx';
 export default function ExperienceCard({ e }) {
   const Icon = getIcon(e.icon);
   return (
-    <motion.div variants={fadeUp} whileHover={{ y: -6 }} className="group h-full rounded-3xl bg-white p-7 ring-1 ring-navy-900/5 transition-shadow hover:shadow-luxe">
+    <motion.div variants={fadeUp} whileHover={{ y: -6 }} className="group h-full rounded-3xl bg-white p-7 ring-1 ring-gold/35 transition-shadow hover:shadow-luxe">
       <motion.span whileHover={{ rotate: 12 }} className="bg-feather grid h-12 w-12 place-items-center rounded-2xl text-white">
         <Icon className="h-6 w-6" />
       </motion.span>

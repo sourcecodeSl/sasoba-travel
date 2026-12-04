@@ -12,7 +12,7 @@ export default function EnquiryModal({ open, onClose, title = 'Plan your trip', 
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[75] flex items-end justify-center bg-navy-950/70 backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-[75] flex items-end justify-center bg-navy-900/25 backdrop-blur-md sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

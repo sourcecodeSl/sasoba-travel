@@ -16,14 +16,13 @@ export default function DestinationCard({ d, size = 'md' }) {
     >
       <Link
         to={`/destinations/${d.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(8_22_51/0.3)] ring-1 ring-navy-900/5 transition-shadow duration-500 hover:shadow-luxe"
+        className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(16_44_107/0.2)] ring-1 ring-gold/35 transition-shadow duration-500 hover:shadow-luxe"
       >
         <div className={`relative overflow-hidden ${size === 'sm' ? 'h-44' : 'h-60'}`}>
           <SmartImage src={d.image} alt={d.name} className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
           <div className="absolute top-4 left-4 flex flex-wrap gap-2">
             {d.unesco && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[11px] font-semibold text-navy-900">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-sheen px-2.5 py-1 text-[11px] font-semibold text-white">
                 <Award className="h-3 w-3" /> UNESCO
               </span>
             )}
@@ -31,7 +30,7 @@ export default function DestinationCard({ d, size = 'md' }) {
           <span className="absolute top-4 right-4 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white/90 text-navy-900 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <ArrowUpRight className="h-5 w-5" />
           </span>
-          <p className="absolute right-4 bottom-3 left-4 truncate text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">{d.region}</p>
+          <p className="absolute bottom-3 left-4 max-w-[calc(100%-2rem)] truncate rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-900 ring-1 ring-gold/40">{d.region}</p>
         </div>
         <div className="flex flex-1 flex-col p-5">
           <h3 className="line-clamp-2 font-display text-2xl leading-tight font-semibold break-words text-navy-900 transition-colors group-hover:text-teal">{d.name}</h3>

@@ -50,7 +50,7 @@ export default function DestinationsPage() {
       <section className="bg-porcelain py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Filters */}
-          <div className="sticky top-24 z-30 -mx-2 rounded-3xl bg-white/85 p-3 shadow-[0_10px_40px_-20px_rgb(8_22_51/0.35)] ring-1 ring-navy-900/5 backdrop-blur-xl sm:p-4">
+          <div className="sticky top-24 z-30 -mx-2 rounded-3xl bg-white/85 p-3 shadow-[0_10px_40px_-20px_rgb(16_44_107/0.2)] ring-1 ring-gold/35 backdrop-blur-xl sm:p-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
               <label className="flex flex-1 items-center gap-2 rounded-full bg-navy-900/5 px-4 py-2.5">
                 <Search className="h-4 w-4 text-navy-800/50" />
@@ -146,7 +146,7 @@ function FilterChip({ group, active, onClick, children }) {
       }`}
     >
       {active && (
-        <motion.span layoutId={`chip-${group}`} className="absolute inset-0 rounded-full bg-sun" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+        <motion.span layoutId={`chip-${group}`} className="absolute inset-0 rounded-full bg-gold-pale ring-1 ring-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
       )}
       <span className="relative">{children}</span>
     </button>

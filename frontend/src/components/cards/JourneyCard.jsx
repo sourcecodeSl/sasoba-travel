@@ -6,9 +6,9 @@ import SmartImage from '../ui/SmartImage.jsx';
 import Stars from '../ui/Stars.jsx';
 
 const BADGE = {
-  Trending: 'bg-sunset text-white',
-  Exclusive: 'bg-sun text-navy-900',
-  'Eco-Certified': 'bg-emerald text-white',
+  Trending: 'bg-royal text-white',
+  Exclusive: 'bg-gold-sheen text-white',
+  'Eco-Certified': 'bg-cyan text-white',
 };
 
 export default function JourneyCard({ pkg }) {
@@ -24,38 +24,37 @@ export default function JourneyCard({ pkg }) {
     >
       <Link
         to={`/journeys/${pkg.id}`}
-        className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-navy-900 text-white shadow-luxe ring-1 ring-white/5"
+        className="flex h-full flex-col overflow-hidden gold-frame rounded-[1.75rem] bg-white text-navy-900 shadow-luxe"
       >
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative m-2 mb-0 h-64 overflow-hidden rounded-[1.4rem]">
           <SmartImage src={pkg.image} alt={pkg.title} className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent" />
           <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold ${BADGE[pkg.badge] || BADGE.Exclusive}`}>{pkg.badge}</span>
         </div>
         <div className="flex flex-1 flex-col p-6">
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
-            <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 text-sun" /> {pkg.days} days</span>
-            {pkg.route.length > 0 && <span className="flex min-w-0 items-center gap-1.5"><MapPin className="h-3.5 w-3.5 shrink-0 text-sun" /> <span className="truncate">{pkg.route.join(' · ')}</span></span>}
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-navy-900/75">
+            <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 text-gold" /> {pkg.days} days</span>
+            {pkg.route.length > 0 && <span className="flex min-w-0 items-center gap-1.5"><MapPin className="h-3.5 w-3.5 shrink-0 text-gold" /> <span className="truncate">{pkg.route.join(' · ')}</span></span>}
           </div>
-          <h3 className="mt-3 line-clamp-2 font-display text-2xl leading-tight font-semibold break-words">{pkg.title}</h3>
+          <h3 className="mt-3 line-clamp-2 font-display text-2xl leading-tight font-semibold break-words uppercase">{pkg.title}</h3>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {pkg.styles.slice(0, 3).map((s) => (
-              <span key={s} className="rounded-full bg-white/10 px-2.5 py-1 text-[11px]">{s}</span>
+              <span key={s} className="rounded-full bg-gold-pale/60 px-2.5 py-1 text-[11px]">{s}</span>
             ))}
           </div>
-          <div className="mt-auto flex items-end justify-between gap-4 border-t border-white/10 pt-5">
+          <div className="mt-auto flex items-end justify-between gap-4 border-t border-gold/35 pt-5">
             <div>
               <Stars rating={pkg.rating} className="h-3.5 w-3.5" />
-              <p className="mt-1 text-xs text-white/50">
+              <p className="mt-1 text-xs text-navy-900/60">
                 {pkg.priceFrom > 0 ? (
                   <>
-                    From <span className="font-display text-2xl font-semibold text-white">{formatPrice(pkg.priceFrom)}</span> pp
+                    From <span className="font-display text-2xl font-semibold text-navy-900">{formatPrice(pkg.priceFrom)}</span> pp
                   </>
                 ) : (
-                  <span className="text-sm font-semibold text-white/80">Price on request</span>
+                  <span className="text-sm font-semibold text-navy-900/85">Price on request</span>
                 )}
               </p>
             </div>
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-sun">
+            <span className="flex items-center gap-1.5 text-sm font-semibold text-gold">
               Details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
           </div>

@@ -27,7 +27,7 @@ export default function Preloader() {
       {!done && (
         <motion.div
           aria-hidden
-          className="fixed inset-0 z-[100] grid place-items-center bg-navy-950"
+          className="fixed inset-0 z-[100] grid place-items-center bg-white"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           initial={{ clipPath: 'inset(0 0 0% 0)' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
@@ -35,7 +35,7 @@ export default function Preloader() {
           <div className="relative grid place-items-center">
             <div className="relative h-52 w-52 sm:h-60 sm:w-60">
               <motion.img
-                src="/brand/sasoba-peacock-light.png"
+                src="/brand/sasoba-peacock.png"
                 alt=""
                 className="absolute inset-0 h-full w-full object-contain"
                 initial={{ scale: 0.6, y: 24, opacity: 0 }}
@@ -43,7 +43,7 @@ export default function Preloader() {
                 transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
               />
               <motion.div
-                className="absolute inset-0 rounded-full bg-sun/20 blur-3xl"
+                className="absolute inset-0 rounded-full bg-gold-soft/50 blur-3xl"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0.4] }}
                 transition={{ duration: 1.6 }}
@@ -51,7 +51,7 @@ export default function Preloader() {
               />
             </div>
             <motion.img
-              src="/brand/sasoba-wordmark-light.png"
+              src="/brand/sasoba-wordmark.png"
               alt="Sasoba Travels"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ export default function Preloader() {
               className="mt-6 h-16 w-auto"
             />
             <motion.span
-              className="bg-feather mt-4 block h-px"
+              className="bg-gold mt-4 block h-px"
               initial={{ width: 0 }}
               animate={{ width: 160 }}
               transition={{ delay: 0.9, duration: 0.8, ease: 'easeInOut' }}

@@ -40,13 +40,12 @@ export default function Packages({ search, onClearSearch }) {
   const anyMatch = ordered.some((o) => o.matched);
 
   return (
-    <section id="journeys" className="relative overflow-hidden bg-navy-950 py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-teal/20 blur-[120px]" />
+    <section id="journeys" className="relative overflow-hidden bg-cream py-24 sm:py-32">
+      <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-gold-soft/40 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            dark
             align="left"
             eyebrow="Signature Journeys"
             title="Curated escapes,"
@@ -56,13 +55,13 @@ export default function Packages({ search, onClearSearch }) {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               to="/journeys"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:bg-sun"
+              className="group inline-flex items-center gap-2 bg-feather rounded-full px-5 py-3 text-sm font-semibold text-white ring-1 ring-gold/60 transition hover:brightness-110"
             >
               View all journeys <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a
               href="#builder"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-sun hover:text-sun"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-gold hover:text-gold"
             >
               <Sparkles className="h-4 w-4" /> Build your own
             </a>
@@ -75,15 +74,15 @@ export default function Packages({ search, onClearSearch }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="glass mt-10 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white"
+              className="glass mt-10 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-4 text-sm text-navy-900"
             >
-              <span className="font-semibold text-sun">Your search:</span>
+              <span className="font-semibold text-gold">Your search:</span>
               {summary.map((s) => (
-                <span key={s} className="rounded-full bg-white/10 px-3 py-1 text-xs">
+                <span key={s} className="rounded-full bg-gold-pale px-3 py-1 text-xs">
                   {s}
                 </span>
               ))}
-              <span className="text-xs text-white/60">
+              <span className="text-xs text-navy-900/60">
                 {anyMatch
                   ? 'Matching journeys are highlighted below.'
                   : 'No exact match, but every journey can be tailored to you.'}
@@ -91,7 +90,7 @@ export default function Packages({ search, onClearSearch }) {
               <button
                 type="button"
                 onClick={onClearSearch}
-                className="ml-auto inline-flex items-center gap-1 text-xs text-white/60 hover:text-white"
+                className="ml-auto inline-flex items-center gap-1 text-xs text-navy-900/60 hover:text-navy-900"
               >
                 <X className="h-3.5 w-3.5" /> Clear
               </button>

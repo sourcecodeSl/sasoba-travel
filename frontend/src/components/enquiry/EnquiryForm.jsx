@@ -65,7 +65,7 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
           key="done"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center rounded-3xl bg-white p-8 text-center ring-1 ring-navy-900/5"
+          className="flex flex-col items-center rounded-3xl bg-white p-8 text-center ring-1 ring-gold/35"
         >
           <motion.span
             initial={{ scale: 0, rotate: -120 }}
@@ -83,7 +83,7 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
             href={whatsappLink(waText)}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald hover:underline"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline"
           >
             <WhatsAppIcon className="h-4 w-4" /> Need us sooner? Message us on WhatsApp
           </a>
@@ -135,7 +135,7 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
             disabled={status === 'sending'}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-6 py-4 text-sm font-semibold text-navy-900 shadow-glow disabled:opacity-70"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-feather px-6 py-4 text-sm font-semibold text-white ring-1 ring-gold/60 shadow-glow disabled:opacity-70"
           >
             {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             {status === 'sending' ? 'Sending…' : 'Send my request'}
@@ -143,7 +143,7 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-navy-800/55">
             <span>Prefer to chat?</span>
-            <a href={whatsappLink(waText)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-emerald hover:underline">
+            <a href={whatsappLink(waText)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:underline">
               <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
             </a>
             <a

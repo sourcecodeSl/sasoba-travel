@@ -12,9 +12,9 @@ export default function CtaBand({
   message = "Hello Sasoba Travels! I'd like help planning a trip.",
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900 py-20 sm:py-24">
-      <FeatherParticles count={10} />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_169_214/0.15),transparent_60%)]" />
+    <section className="relative overflow-hidden border-y border-gold/40 bg-cream py-20 sm:py-24">
+      <FeatherParticles count={8} className="opacity-50" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(231_212_166/0.45),transparent_60%)]" />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -22,12 +22,12 @@ export default function CtaBand({
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto flex max-w-3xl flex-col items-center px-4 text-center"
       >
-        <h2 className="font-display text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">{title}</h2>
-        <p className="mt-4 max-w-xl text-white/70">{text}</p>
+        <h2 className="font-display text-4xl leading-tight font-semibold text-balance text-navy-900 uppercase sm:text-5xl">{title}</h2>
+        <p className="mt-4 max-w-xl text-navy-900/70">{text}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             to="/#builder"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-sunset px-7 py-4 text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-110"
+            className="inline-flex items-center justify-center gap-2 bg-feather rounded-full px-7 py-4 text-sm font-semibold text-white ring-1 ring-gold/60 shadow-glow transition hover:brightness-110"
           >
             <Sparkles className="h-4 w-4" /> Plan Your Bespoke Trip
           </Link>
