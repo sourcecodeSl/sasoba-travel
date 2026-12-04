@@ -2,7 +2,8 @@
 # Server web root (the FTP account's home) = frontend build + backend/ folder,
 # matching the layout described in frontend/public/.htaccess.
 #
-# Repository secrets needed: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Repository secrets needed: FTP_SERVER (premium176-3.web-hosting.com, the name on the
+# server's TLS certificate), FTP_USERNAME, FTP_PASSWORD
 # Server-only files (backend/config.local.php, backend/uploads/*) are never touched:
 # the action only deletes files it uploaded itself.
 name: Deploy to live (FTP)
@@ -52,6 +53,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # The server only accepts logins over TLS (plain FTP hangs after USER).
+          protocol: ftps
           local-dir: ./site/
           server-dir: ./
           exclude: |
