@@ -13,7 +13,7 @@ export default function SmartImage({ src, alt, className = '', eager = false, ..
     <div className={`${position} overflow-hidden bg-navy-800 ${className}`}>
       <div
         aria-hidden
-        className={`absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#0d9488_0%,transparent_55%),radial-gradient(circle_at_80%_80%,#f59e0b_0%,transparent_50%),linear-gradient(135deg,#0a192f,#1a365d)] transition-opacity duration-700 ${
+        className={`absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#0090b8_0%,transparent_55%),radial-gradient(circle_at_80%_80%,#1fa9d6_0%,transparent_50%),linear-gradient(135deg,#081633,#1b3566)] transition-opacity duration-700 ${
           status === 'loaded' ? 'opacity-0' : 'opacity-100'
         }`}
       />

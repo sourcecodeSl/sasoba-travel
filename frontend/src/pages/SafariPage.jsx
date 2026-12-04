@@ -88,7 +88,7 @@ function WildlifeCalendar() {
               <div className="flex items-center gap-3">
                 <motion.span
                   animate={{ scale: good ? 1 : 0.6, opacity: good ? 1 : 0.35 }}
-                  className={`h-3 w-3 shrink-0 rounded-full ${good ? 'bg-emerald shadow-[0_0_0_4px_rgb(16_185_129/0.2)]' : 'bg-navy-900/30'}`}
+                  className={`h-3 w-3 shrink-0 rounded-full ${good ? 'bg-emerald shadow-[0_0_0_4px_rgb(34_184_220/0.2)]' : 'bg-navy-900/30'}`}
                 />
                 <div className="min-w-0">
                   <p className={`truncate font-semibold transition-colors ${good ? 'text-navy-900' : 'text-navy-800/45'}`}>{row.species}</p>

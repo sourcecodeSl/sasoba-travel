@@ -159,7 +159,7 @@ export default function RecordEditor({ name, def, item, onClose, onSaved }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 * si }}
-              className="rounded-3xl bg-white p-5 shadow-[0_8px_30px_-20px_rgb(10_25_47/0.35)] ring-1 ring-navy-900/5 sm:p-6"
+              className="rounded-3xl bg-white p-5 shadow-[0_8px_30px_-20px_rgb(8_22_51/0.35)] ring-1 ring-navy-900/5 sm:p-6"
             >
               <h3 className="mb-4 font-display text-xl font-semibold text-navy-900">{section.title}</h3>
               <div className="grid gap-4 sm:grid-cols-2">

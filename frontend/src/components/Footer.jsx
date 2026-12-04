@@ -43,7 +43,7 @@ function Newsletter() {
       {/* Rotating feather-gradient border */}
       <motion.div
         aria-hidden
-        className="absolute top-1/2 left-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#0d9488,#10b981,#fbbf24,#f97316,transparent_60%,#0d9488)]"
+        className="absolute top-1/2 left-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#0090b8,#22b8dc,#4cc9f0,#3b74e8,transparent_60%,#0090b8)]"
         animate={{ rotate: 360 }}
         transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
       />
@@ -243,7 +243,7 @@ function BackToTop() {
     >
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90">
         <circle cx="24" cy="24" r="22" fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="2" />
-        <motion.circle cx="24" cy="24" r="22" fill="none" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" style={{ pathLength: path }} />
+        <motion.circle cx="24" cy="24" r="22" fill="none" stroke="#4cc9f0" strokeWidth="2" strokeLinecap="round" style={{ pathLength: path }} />
       </svg>
       <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-sun" />
     </motion.a>
@@ -265,7 +265,7 @@ export default function Footer() {
     <FooterHorizon />
     <footer ref={ref} className="relative overflow-hidden bg-navy-950 pt-12 pb-10 text-white">
       {/* Ambient layers */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(13_148_136/0.18),transparent_55%)] [mask-image:linear-gradient(to_bottom,transparent,black_18rem)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(0_144_184/0.18),transparent_55%)] [mask-image:linear-gradient(to_bottom,transparent,black_18rem)]" />
       <FeatherParticles count={16} />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -282,7 +282,7 @@ export default function Footer() {
                 transition={{ type: 'spring', stiffness: 120, damping: 14 }}
                 whileHover={{ scale: 1.06 }}
               >
-                <PeacockLogo className="h-20 w-20" spin />
+                <PeacockLogo className="h-20 w-9" spin />
               </motion.span>
               <BrandWordmark size="lg" />
             </Link>

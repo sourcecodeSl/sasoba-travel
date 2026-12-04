@@ -14,8 +14,8 @@ function wavePath({ baseline, amplitude, period, height = 220 }) {
 const LAYERS = [
   { baseline: 96, amplitude: 22, period: 720, fill: 'url(#fh-teal)', speed: 38, reverse: false, depth: 30 },
   { baseline: 116, amplitude: 16, period: 480, fill: 'url(#fh-emerald)', speed: 26, reverse: true, depth: 18 },
-  { baseline: 138, amplitude: 12, period: 1440, fill: '#0a192f', speed: 44, reverse: false, depth: 8 },
-  { baseline: 156, amplitude: 9, period: 720, fill: '#060f1e', speed: 30, reverse: true, depth: 0 },
+  { baseline: 138, amplitude: 12, period: 1440, fill: '#081633', speed: 44, reverse: false, depth: 8 },
+  { baseline: 156, amplitude: 9, period: 720, fill: '#050d22', speed: 30, reverse: true, depth: 0 },
 ];
 
 // Peacock-feather eyes bobbing on the water, and birds crossing the sky.
@@ -45,7 +45,7 @@ export default function FooterHorizon() {
   return (
     <div ref={ref} aria-hidden className="pointer-events-none relative z-10 -mt-24 h-48 overflow-hidden select-none sm:-mt-28 sm:h-56">
       {/* Sun + glow */}
-      <motion.div style={{ opacity: glow }} className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgb(249_115_22/0.28),transparent_70%)]" />
+      <motion.div style={{ opacity: glow }} className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgb(59_116_232/0.28),transparent_70%)]" />
       <motion.div
         style={{ y: sunY, scale: sunScale }}
         className="absolute bottom-6 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_40%,#fde68a,#fbbf24_45%,#f97316_80%)] shadow-[0_0_80px_30px_rgb(251_191_36/0.35)] sm:h-52 sm:w-52"
@@ -68,18 +68,18 @@ export default function FooterHorizon() {
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 220" preserveAspectRatio="none">
         <defs>
           <linearGradient id="fh-teal" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0d9488" stopOpacity=".55" />
-            <stop offset="1" stopColor="#0a192f" stopOpacity=".9" />
+            <stop offset="0" stopColor="#0090b8" stopOpacity=".55" />
+            <stop offset="1" stopColor="#081633" stopOpacity=".9" />
           </linearGradient>
           <linearGradient id="fh-emerald" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#10b981" stopOpacity=".55" />
-            <stop offset="1" stopColor="#0a192f" />
+            <stop offset="0" stopColor="#22b8dc" stopOpacity=".55" />
+            <stop offset="1" stopColor="#081633" />
           </linearGradient>
           <linearGradient id="fh-crest" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#0d9488" />
-            <stop offset=".35" stopColor="#10b981" />
-            <stop offset=".7" stopColor="#fbbf24" />
-            <stop offset="1" stopColor="#f97316" />
+            <stop offset="0" stopColor="#0090b8" />
+            <stop offset=".35" stopColor="#22b8dc" />
+            <stop offset=".7" stopColor="#4cc9f0" />
+            <stop offset="1" stopColor="#3b74e8" />
           </linearGradient>
         </defs>
         {LAYERS.map((l, i) => (
@@ -116,12 +116,12 @@ export default function FooterHorizon() {
           style={{ left: f.left, animationDelay: f.delay }}
         >
           <span
-            className="block rounded-[50%_50%_50%_50%/60%_60%_40%_40%] shadow-[0_0_12px_rgb(251_191_36/0.4)]"
+            className="block rounded-[50%_50%_50%_50%/60%_60%_40%_40%] shadow-[0_0_12px_rgb(76_201_240/0.4)]"
             style={{
               width: f.size,
               height: f.size * 1.35,
               background:
-                'radial-gradient(circle at 50% 58%, #1f5fb0 0 14%, #fbbf24 15% 30%, #f97316 31% 42%, #233d7b 43% 52%, #3fb8b5 53% 100%)',
+                'radial-gradient(circle at 50% 58%, #1f5fb0 0 14%, #4cc9f0 15% 30%, #3b74e8 31% 42%, #16449a 43% 52%, #22b8dc 53% 100%)',
             }}
           />
         </span>

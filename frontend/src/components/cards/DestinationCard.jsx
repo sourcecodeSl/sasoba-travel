@@ -16,7 +16,7 @@ export default function DestinationCard({ d, size = 'md' }) {
     >
       <Link
         to={`/destinations/${d.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(10_25_47/0.3)] ring-1 ring-navy-900/5 transition-shadow duration-500 hover:shadow-luxe"
+        className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(8_22_51/0.3)] ring-1 ring-navy-900/5 transition-shadow duration-500 hover:shadow-luxe"
       >
         <div className={`relative overflow-hidden ${size === 'sm' ? 'h-44' : 'h-60'}`}>
           <SmartImage src={d.image} alt={d.name} className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-110" />

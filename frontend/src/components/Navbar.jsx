@@ -42,7 +42,7 @@ export default function Navbar() {
         }`}
       >
         <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Sasoba Travels home">
-          <PeacockLogo className="-my-2 h-14 w-14 drop-shadow-[0_4px_12px_rgb(0_0_0/0.35)]" />
+          <PeacockLogo className="-my-1 h-12 w-6 drop-shadow-[0_4px_12px_rgb(0_0_0/0.35)]" />
           <Wordmark />
         </Link>
 

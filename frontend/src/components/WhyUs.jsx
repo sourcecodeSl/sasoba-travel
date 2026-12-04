@@ -31,7 +31,7 @@ export default function WhyUs() {
             const Icon = getIcon(item.icon);
             return (
               <motion.li key={item.title} variants={fadeUp} className="[perspective:1000px]">
-                <TiltCard className="group h-full overflow-hidden rounded-3xl border border-navy-900/5 bg-white p-7 shadow-[0_10px_40px_-20px_rgb(10_25_47/0.25)] transition-shadow duration-500 hover:shadow-luxe">
+                <TiltCard className="group h-full overflow-hidden rounded-3xl border border-navy-900/5 bg-white p-7 shadow-[0_10px_40px_-20px_rgb(8_22_51/0.25)] transition-shadow duration-500 hover:shadow-luxe">
                   <div className="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-teal opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                   <div className="relative [transform:translateZ(40px)]">
                     <motion.div

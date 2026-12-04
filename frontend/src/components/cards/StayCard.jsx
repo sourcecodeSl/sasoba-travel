@@ -18,7 +18,7 @@ export default function StayCard({ s }) {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="group [perspective:1000px]"
     >
-      <TiltCard max={5} className="h-full overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(10_25_47/0.3)] ring-1 ring-navy-900/5">
+      <TiltCard max={5} className="h-full overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_-20px_rgb(8_22_51/0.3)] ring-1 ring-navy-900/5">
         <div className="relative h-60 overflow-hidden">
           <SmartImage src={s.image} alt={s.title} className="h-full w-full transition-transform duration-[1.2s] group-hover:scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-transparent" />

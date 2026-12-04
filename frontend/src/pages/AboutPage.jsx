@@ -38,7 +38,7 @@ export default function AboutPage() {
           <Reveal className="relative mx-auto grid aspect-square w-full max-w-md place-items-center">
             <motion.div
               aria-hidden
-              className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(251_191_36/0.25),transparent_65%)]"
+              className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(76_201_240/0.25),transparent_65%)]"
               animate={{ scale: [1, 1.08, 1] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />

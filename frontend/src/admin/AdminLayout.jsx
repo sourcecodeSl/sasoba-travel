@@ -47,24 +47,21 @@ function Sidebar({ newCount, onNavigate }) {
   const { admin, signOut } = useAuth();
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-navy-950 text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgb(13_148_136/0.3),transparent_60%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgb(0_144_184/0.3),transparent_60%)]" />
       <motion.img
         aria-hidden
-        src="/brand/sasoba-feathers.svg"
+        src="/brand/sasoba-peacock-light.png"
         alt=""
-        className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 opacity-[0.08]"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
+        className="pointer-events-none absolute -bottom-10 -left-6 h-72 w-auto opacity-[0.07]"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       <div className="relative flex items-center gap-3 px-5 pt-6 pb-5">
-        <span className="relative h-11 w-11">
-          <img src="/brand/sasoba-feathers.svg" alt="" className="absolute inset-0 h-full w-full" />
-          <img src="/brand/sasoba-emblem.svg" alt="" className="absolute inset-0 h-full w-full" />
-        </span>
+        <img src="/brand/sasoba-peacock-light.png" alt="" className="h-12 w-auto" />
         <div className="leading-none">
           <p className="font-brand text-lg font-extrabold">
-            <span className="bg-gradient-to-br from-[#7DB2FF] to-[#3FD1B5] bg-clip-text text-transparent">S</span>asoba
+            <span className="bg-gradient-to-br from-[#6096FF] to-[#28C8EC] bg-clip-text text-transparent">Sasoba</span>
           </p>
           <p className="mt-1 text-[10px] font-semibold tracking-[0.3em] text-sun uppercase">Admin Studio</p>
         </div>
@@ -158,7 +155,7 @@ export default function AdminLayout() {
       {/* Mobile top bar + drawer */}
       <header className="sticky top-0 z-30 flex items-center justify-between bg-navy-950 px-4 py-3 text-white lg:hidden">
         <span className="flex items-center gap-2 font-brand font-extrabold">
-          <img src="/brand/sasoba-mark.svg" alt="" className="h-8 w-8" /> Sasoba Admin
+          <img src="/brand/sasoba-peacock-light.png" alt="" className="h-8 w-auto" /> Sasoba Admin
         </span>
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" className="relative rounded-lg p-2 hover:bg-white/10">
           <Menu className="h-6 w-6" />

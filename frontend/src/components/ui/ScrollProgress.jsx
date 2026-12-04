@@ -8,7 +8,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="bg-feather fixed inset-x-0 top-0 z-[80] h-[3px] origin-left shadow-[0_0_12px_rgb(251_191_36/0.6)]"
+      className="bg-feather fixed inset-x-0 top-0 z-[80] h-[3px] origin-left shadow-[0_0_12px_rgb(76_201_240/0.6)]"
     />
   );
 }

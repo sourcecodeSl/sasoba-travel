@@ -1,8 +1,18 @@
-# Single-page app: send every unknown path to index.html so /destinations etc. work on Apache (XAMPP).
+# Live layout: the website sits in the web root and the PHP API in ./backend.
+#   /api/...     -> backend/api/...
+#   /uploads/... -> backend/uploads/...
+# Every other unknown path goes to index.html so /destinations etc. work (single-page app).
+Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  RewriteRule ^api/(.*)$ backend/api/$1 [L,QSA]
+  RewriteRule ^uploads/(.*)$ backend/uploads/$1 [L]
+
   RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_URI} !^/backend/
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]

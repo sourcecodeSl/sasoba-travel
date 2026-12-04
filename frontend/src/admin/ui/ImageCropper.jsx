@@ -128,7 +128,7 @@ export default function ImageCropper({ src, frame, onCancel, onDone }) {
             onCropComplete={onComplete}
             onCropSizeChange={setFrameSize}
             mediaProps={{ crossOrigin: 'anonymous' }}
-            style={{ cropAreaStyle: { border: '2px solid #fbbf24', borderRadius: frame.round ? '50%' : 14, boxShadow: '0 0 0 9999px rgb(6 15 30 / 0.72)' } }}
+            style={{ cropAreaStyle: { border: '2px solid #4cc9f0', borderRadius: frame.round ? '50%' : 14, boxShadow: '0 0 0 9999px rgb(5 13 34 / 0.72)' } }}
           />
         )}
         {/* Where the website places text over this image */}
@@ -155,7 +155,7 @@ export default function ImageCropper({ src, frame, onCancel, onDone }) {
             value={zoom}
             onChange={(e) => setZoom(Number(e.target.value))}
             aria-label="Zoom"
-            className="w-full max-w-xs accent-[#fbbf24]"
+            className="w-full max-w-xs accent-[#4cc9f0]"
           />
           <ZoomIn className="h-4 w-4 text-white/50" />
           <span className="mx-2 h-6 w-px bg-white/15" />

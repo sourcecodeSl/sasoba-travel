@@ -27,7 +27,7 @@ export default function PageHero({ image, eyebrow, title, accent, text, crumbs =
         </motion.div>
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/55 to-navy-950/35" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_90%,rgb(13_148_136/0.35),transparent_55%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_90%,rgb(0_144_184/0.35),transparent_55%)]" />
 
       <motion.div style={{ opacity: fade }} className="mx-auto w-full max-w-7xl px-4 pt-36 pb-14 sm:px-6 lg:px-8 lg:pb-20">
         <motion.nav

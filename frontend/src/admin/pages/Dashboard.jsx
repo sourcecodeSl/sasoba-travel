@@ -114,14 +114,14 @@ export default function Dashboard() {
         className="relative overflow-hidden rounded-[2rem] bg-navy-900 p-7 text-white sm:p-9"
       >
         <motion.img
-          src="/brand/sasoba-feathers.svg"
+          src="/brand/sasoba-peacock-light.png"
           alt=""
           aria-hidden
-          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 opacity-25"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute -top-6 right-6 h-72 w-auto opacity-20"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_100%,rgb(13_148_136/0.35),transparent_55%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_0%_100%,rgb(0_144_184/0.35),transparent_55%)]" />
         <div className="relative max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sun">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">

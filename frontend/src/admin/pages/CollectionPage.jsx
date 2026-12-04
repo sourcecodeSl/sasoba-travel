@@ -42,7 +42,7 @@ function Row({ def, item, draggable, onEdit, onDelete, onDuplicate, onTogglePubl
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -30 }}
-      whileDrag={{ scale: 1.02, boxShadow: '0 20px 40px -20px rgb(10 25 47 / 0.45)' }}
+      whileDrag={{ scale: 1.02, boxShadow: '0 20px 40px -20px rgb(8 22 51 / 0.45)' }}
       className={`group flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 ring-1 ring-navy-900/5 transition-colors hover:ring-teal/30 sm:gap-4 ${item.published ? '' : 'opacity-60'}`}
     >
       {draggable && (

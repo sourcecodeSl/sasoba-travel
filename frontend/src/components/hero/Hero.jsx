@@ -54,7 +54,7 @@ export default function Hero({ onSearch }) {
       {/* Legibility gradients */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/70 via-navy-950/30 to-navy-950/90" />
       <FeatherParticles count={10} className="-z-10 opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_60%,rgb(13_148_136/0.35),transparent_60%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_60%,rgb(0_144_184/0.35),transparent_60%)]" />
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}

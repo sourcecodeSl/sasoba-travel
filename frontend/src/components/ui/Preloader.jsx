@@ -35,20 +35,12 @@ export default function Preloader() {
           <div className="relative grid place-items-center">
             <div className="relative h-52 w-52 sm:h-60 sm:w-60">
               <motion.img
-                src="/brand/sasoba-feathers.svg"
+                src="/brand/sasoba-peacock-light.png"
                 alt=""
-                className="absolute inset-0 h-full w-full"
-                initial={{ scale: 0.2, rotate: -140, opacity: 0 }}
-                animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <motion.img
-                src="/brand/sasoba-emblem.svg"
-                alt=""
-                className="absolute inset-0 h-full w-full"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.35, type: 'spring', stiffness: 180, damping: 14 }}
+                className="absolute inset-0 h-full w-full object-contain"
+                initial={{ scale: 0.6, y: 24, opacity: 0 }}
+                animate={{ scale: 1, y: 0, opacity: 1 }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
               />
               <motion.div
                 className="absolute inset-0 rounded-full bg-sun/20 blur-3xl"
@@ -58,15 +50,14 @@ export default function Preloader() {
                 style={{ zIndex: -1 }}
               />
             </div>
-            <motion.p
+            <motion.img
+              src="/brand/sasoba-wordmark-light.png"
+              alt="Sasoba Travels"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-brand text-3xl font-extrabold tracking-tight text-white"
-            >
-              <span className="bg-gradient-to-br from-[#7DB2FF] to-[#3FD1B5] bg-clip-text text-transparent">S</span>asoba{' '}
-              <span className="text-[#6FD6C4]">Travels</span>
-            </motion.p>
+              className="mt-6 h-16 w-auto"
+            />
             <motion.span
               className="bg-feather mt-4 block h-px"
               initial={{ width: 0 }}

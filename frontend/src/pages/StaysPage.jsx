@@ -29,7 +29,7 @@ export default function StaysPage() {
 
       <section className="bg-porcelain py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_10px_40px_-20px_rgb(10_25_47/0.35)] ring-1 ring-navy-900/5 no-scrollbar">
+          <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_10px_40px_-20px_rgb(8_22_51/0.35)] ring-1 ring-navy-900/5 no-scrollbar">
             {[{ id: 'all', label: 'All stays' }, ...BUILDER.tiers].map((t) => (
               <button
                 key={t.id}

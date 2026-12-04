@@ -1,44 +1,33 @@
 import { motion } from 'framer-motion';
 
 /**
- * Official Sasoba Travels peacock mandala (vector, /public/brand).
- * Layered as feather ring + centre emblem so the feathers can turn on their own.
- *   spin  — feathers rotate slowly forever
- *   hover — feathers turn when a parent `.group` is hovered
+ * Official Sasoba Travels peacock mark (/public/brand).
+ *   tone  — 'light' (brightened, for dark backgrounds) or 'color' (original, for light backgrounds)
+ *   spin  — gentle, endless float (kept name for existing callers)
+ *   hover — lifts slightly when a parent `.group` is hovered
+ * The mark is taller than wide, so it is centred inside the given box.
  */
-export default function PeacockLogo({ className = 'h-10 w-10', spin = false, hover = true }) {
+export default function PeacockLogo({ className = 'h-10 w-10', spin = false, hover = true, tone = 'light' }) {
+  const src = tone === 'color' ? '/brand/sasoba-peacock.png' : '/brand/sasoba-peacock-light.png';
   return (
-    <span className={`relative inline-block shrink-0 ${className}`}>
+    <span className={`relative inline-grid shrink-0 place-items-center ${className}`}>
       <motion.img
-        src="/brand/sasoba-feathers.svg"
-        alt=""
-        aria-hidden
-        draggable={false}
-        animate={spin ? { rotate: 360 } : undefined}
-        transition={spin ? { duration: 60, repeat: Infinity, ease: 'linear' } : undefined}
-        className={`absolute inset-0 h-full w-full select-none ${
-          hover && !spin ? 'transition-transform duration-[1.2s] ease-out group-hover:rotate-[30deg]' : ''
-        }`}
-      />
-      <img
-        src="/brand/sasoba-emblem.svg"
+        src={src}
         alt="Sasoba Travels"
         draggable={false}
-        className="absolute inset-0 h-full w-full select-none"
+        animate={spin ? { y: [0, -6, 0], rotate: [0, -2, 0] } : undefined}
+        transition={spin ? { duration: 5, repeat: Infinity, ease: 'easeInOut' } : undefined}
+        className={`h-full w-auto max-w-full object-contain select-none ${
+          hover && !spin ? 'transition-transform duration-700 ease-out group-hover:-translate-y-0.5 group-hover:-rotate-3' : ''
+        }`}
       />
     </span>
   );
 }
 
-/** "Sasoba Travels" wordmark in the logo's typeface. */
-export function Wordmark({ size = 'md', className = '' }) {
-  const s = size === 'lg' ? { top: 'text-3xl', bottom: 'text-base' } : { top: 'text-[22px]', bottom: 'text-[13px]' };
-  return (
-    <span className={`font-brand leading-none ${className}`}>
-      <span className={`block font-extrabold tracking-tight text-white ${s.top}`}>
-        <span className="bg-gradient-to-br from-[#7DB2FF] to-[#3FD1B5] bg-clip-text text-transparent">S</span>asoba
-      </span>
-      <span className={`block font-bold tracking-tight text-[#6FD6C4] ${s.bottom}`}>Travels</span>
-    </span>
-  );
+/** "Sasoba Travels" wordmark, taken from the official logo. */
+export function Wordmark({ size = 'md', className = '', tone = 'light' }) {
+  const src = tone === 'color' ? '/brand/sasoba-wordmark.png' : '/brand/sasoba-wordmark-light.png';
+  const h = size === 'lg' ? 'h-14' : 'h-9';
+  return <img src={src} alt="Sasoba Travels" draggable={false} className={`w-auto select-none ${h} ${className}`} />;
 }

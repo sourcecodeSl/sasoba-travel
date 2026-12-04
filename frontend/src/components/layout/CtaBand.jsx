@@ -14,7 +14,7 @@ export default function CtaBand({
   return (
     <section className="relative overflow-hidden bg-navy-900 py-20 sm:py-24">
       <FeatherParticles count={10} />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(245_158_11/0.15),transparent_60%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_169_214/0.15),transparent_60%)]" />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

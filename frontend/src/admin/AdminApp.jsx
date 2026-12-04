@@ -17,11 +17,11 @@ function Splash() {
   return (
     <div className="grid min-h-screen place-items-center bg-navy-950">
       <motion.img
-        src="/brand/sasoba-mark.svg"
+        src="/brand/sasoba-peacock-light.png"
         alt="Loading"
-        className="h-20 w-20"
-        animate={{ rotate: 360, scale: [1, 1.06, 1] }}
-        transition={{ rotate: { duration: 6, repeat: Infinity, ease: 'linear' }, scale: { duration: 1.6, repeat: Infinity } }}
+        className="h-20 w-auto"
+        animate={{ y: [0, -8, 0], scale: [1, 1.05, 1] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
       />
     </div>
   );

@@ -76,7 +76,7 @@ export default function Testimonials() {
 
   return (
     <section id="stories" className="relative overflow-hidden bg-navy-900 py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(16_185_129/0.18),transparent_60%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(34_184_220/0.18),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           dark

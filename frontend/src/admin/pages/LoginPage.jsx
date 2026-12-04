@@ -59,29 +59,17 @@ function Mandala() {
             animate={{ rotate: i ? -360 : 360 }}
             transition={{ duration: 60 + i * 30, repeat: Infinity, ease: 'linear' }}
           >
-            <span className="bg-feather absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full shadow-[0_0_14px_rgb(251_191_36/0.8)]" />
+            <span className="bg-feather absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full shadow-[0_0_14px_rgb(76_201_240/0.8)]" />
           </motion.div>
         ))}
-        <div aria-hidden className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgb(251_191_36/0.35),transparent_65%)] blur-2xl" />
-        {/* Feather ring: unfurls on load, then turns slowly forever */}
-        <motion.div className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}>
-          <motion.img
-            src="/brand/sasoba-feathers.svg"
-            alt=""
-            aria-hidden
-            className="h-full w-full drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)]"
-            initial={{ scale: 0.3, rotate: -180, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ duration: 1.6, ease: EASE }}
-          />
-        </motion.div>
+        <div aria-hidden className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgb(76_201_240/0.35),transparent_65%)] blur-2xl" />
         <motion.img
-          src="/brand/sasoba-emblem.svg"
+          src="/brand/sasoba-peacock-light.png"
           alt="Sasoba Travels"
-          className="absolute inset-0 h-full w-full [transform:translateZ(60px)]"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.5, type: 'spring', stiffness: 160, damping: 14 }}
+          className="absolute inset-[12%] m-auto h-[76%] w-auto drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)] [transform:translateZ(60px)]"
+          initial={{ scale: 0.4, y: 30, opacity: 0 }}
+          animate={{ scale: 1, y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 1.2, ease: EASE }}
         />
       </motion.div>
     </div>
@@ -121,7 +109,7 @@ export default function LoginPage({ mode = 'signIn' }) {
   return (
     <div className="relative grid min-h-screen overflow-hidden bg-navy-950 text-white lg:grid-cols-[1.15fr_1fr]">
       {/* Ambient background */}
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgb(13_148_136/0.35),transparent_55%),radial-gradient(ellipse_at_80%_90%,rgb(249_115_22/0.18),transparent_50%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgb(0_144_184/0.35),transparent_55%),radial-gradient(ellipse_at_80%_90%,rgb(59_116_232/0.18),transparent_50%)]" />
       <motion.div
         aria-hidden
         className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-emerald/15 blur-3xl"
@@ -132,8 +120,8 @@ export default function LoginPage({ mode = 'signIn' }) {
 
       {/* Brand side */}
       <section className="relative hidden flex-col justify-between p-12 lg:flex">
-        <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="font-brand text-xl font-extrabold">
-          <span className="bg-gradient-to-br from-[#7DB2FF] to-[#3FD1B5] bg-clip-text text-transparent">S</span>asoba <span className="text-[#6FD6C4]">Travels</span>
+        <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center font-brand text-xl font-extrabold">
+          <img src="/brand/sasoba-logo-full-light.png" alt="Sasoba Travels" className="h-12 w-auto" />
           <span className="ml-3 rounded-full bg-white/10 px-2.5 py-1 align-middle font-sans text-[10px] font-semibold tracking-[0.25em] text-sun uppercase">Studio</span>
         </motion.p>
         <Mandala />
@@ -154,7 +142,7 @@ export default function LoginPage({ mode = 'signIn' }) {
           transition={shake ? { duration: 0.45 } : { duration: 0.9, delay: 0.2, ease: EASE }}
           className="w-full max-w-md rounded-[2rem] bg-white/[0.06] p-7 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-2xl sm:p-9"
         >
-          <img src="/brand/sasoba-mark.svg" alt="" className="mx-auto h-20 w-20 lg:hidden" />
+          <img src="/brand/sasoba-logo-full-light.png" alt="Sasoba Travels" className="mx-auto h-20 w-auto lg:hidden" />
           <p className="mt-4 text-center text-[11px] font-semibold tracking-[0.3em] text-sun uppercase lg:mt-0 lg:text-left">{isSetup ? 'First-time setup' : 'Admin access'}</p>
           <h1 className="mt-2 text-center font-display text-4xl font-semibold lg:text-left">{isSetup ? 'Create your admin account' : 'Welcome back'}</h1>
           <p className="mt-2 text-center text-sm text-white/55 lg:text-left">
@@ -207,7 +195,7 @@ export default function LoginPage({ mode = 'signIn' }) {
 
             {!isSetup && (
               <label className="flex cursor-pointer items-center gap-2.5 px-1 pt-1 text-sm text-white/65">
-                <input type="checkbox" checked={form.remember} onChange={set('remember')} className="h-4 w-4 rounded accent-[#f59e0b]" />
+                <input type="checkbox" checked={form.remember} onChange={set('remember')} className="h-4 w-4 rounded accent-[#1fa9d6]" />
                 Keep me signed in for 14 days
               </label>
             )}
