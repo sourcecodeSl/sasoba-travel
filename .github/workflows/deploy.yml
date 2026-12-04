@@ -1,0 +1,60 @@
+# Deploys the live site over FTP on every push to main.
+# Server web root (the FTP account's home) = frontend build + backend/ folder,
+# matching the layout described in frontend/public/.htaccess.
+#
+# Repository secrets needed: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Server-only files (backend/config.local.php, backend/uploads/*) are never touched:
+# the action only deletes files it uploaded itself.
+name: Deploy to live (FTP)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp -a frontend/dist/. site/
+          rsync -a \
+            --exclude 'README.md' \
+            --exclude 'config.local.php' \
+            --exclude 'uploads/*' \
+            backend/ site/backend/
+          cp backend/uploads/.htaccess site/backend/uploads/.htaccess
+          ls -la site site/backend
+
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./site/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            backend/config.local.php
