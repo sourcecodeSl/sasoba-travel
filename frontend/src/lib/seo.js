@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 export const SITE_NAME = 'Sasoba Travels';
 export const DEFAULT_TITLE = 'Sasoba Travels | Private Sri Lanka Tours & Tailor-Made Holidays';
 export const DEFAULT_DESCRIPTION =
-  'Explore Sri Lanka with Sasoba Travels. Discover private tours, tailor-made holiday packages, wildlife safaris, cultural experiences and beautiful beach destinations. Get your personalized Sri Lanka tour quote today.';
+  'Explore Sri Lanka with Sasoba Travels: private tours, tailor-made holidays, wildlife safaris, culture and beaches. Get your personalized tour quote today.';
 
 const OWNED = 'data-seo';
 

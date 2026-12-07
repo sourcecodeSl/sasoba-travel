@@ -15,7 +15,8 @@ export function useIntroDelay() {
 
 /** Brief intro: a peacock fan unfurls around the logo, then the curtain lifts. */
 export default function Preloader() {
-  const [done, setDone] = useState(false);
+  // Build-time prerendering (scripts/prerender.mjs) snapshots the page without the intro.
+  const [done, setDone] = useState(() => typeof navigator !== 'undefined' && navigator.userAgent.includes('SasobaPrerender'));
 
   useEffect(() => {
     const id = setTimeout(() => setDone(true), INTRO_DELAY * 1000);

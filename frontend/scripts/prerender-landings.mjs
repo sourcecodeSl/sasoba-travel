@@ -20,8 +20,8 @@ const setMeta = (html, attr, key, value) => {
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 };
 
-// The home page gets the same hreflang cluster.
-writeFileSync(new URL('index.html', dist), template.replace('</head>', `    ${hreflangLinks}\n  </head>`));
+// The shell (dist/index.html) is served for every page that has no prerendered HTML, so it
+// carries no hreflang links; the home page gets them from scripts/prerender.mjs and the app.
 
 for (const m of MARKETS) {
   const title = `${m.title} | Sasoba Travels`;

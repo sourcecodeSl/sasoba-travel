@@ -22,7 +22,8 @@ function read_seed(): array
 {
     static $seed = null;
     if ($seed === null) {
-        $seed = json_decode((string) file_get_contents(BACKEND_ROOT . '/database/seed.json'), true) ?: [];
+        $file = BACKEND_ROOT . '/database/seed.json';
+        $seed = is_readable($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
     }
     return $seed;
 }
@@ -45,16 +46,54 @@ function seed_collection(string $name): int
     return count($items);
 }
 
-/** Creates any missing content table and fills just that table with its starter content. */
+/** Content types added after the first release: filled with starter content on servers that are upgraded. */
+const SEED_ON_UPGRADE = ['posts'];
+
+/**
+ * Creates any missing content table and fills it with its starter content.
+ * A new table stays "pending" until its starter content has actually been loaded: during an
+ * FTP deploy the code can arrive before seed.json does, and the next request then retries.
+ */
 function ensure_schema(): void
 {
     $have = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
-    $missing = array_diff(array_keys(COLLECTIONS), $have);
-    if (!$missing) {
-        return;
+    $missing = array_values(array_diff(array_keys(COLLECTIONS), $have));
+    if ($missing) {
+        run_schema();
     }
-    run_schema();
-    foreach ($missing as $name) {
-        seed_collection($name);
+
+    $stored = in_array('settings', $have, true) ? read_setting('_schema') : null;
+    $state = is_array($stored) ? $stored : ['pending' => []];
+    if (!is_array($stored)) {
+        // First run of this code: queue upgrade-only types that exist but are still empty.
+        foreach (SEED_ON_UPGRADE as $name) {
+            if (in_array($name, $have, true) && (int) db()->query("SELECT COUNT(*) FROM `$name`")->fetchColumn() === 0) {
+                $state['pending'][] = $name;
+            }
+        }
+    }
+    $pending = array_values(array_unique(array_merge($state['pending'] ?? [], $missing)));
+    $save = function (array $list) {
+        db()->prepare('INSERT INTO settings (`key`, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')
+            ->execute(['_schema', json_encode(['pending' => $list])]);
+    };
+    // Remember new tables before seeding, so a failed seed is retried on the next request.
+    if (!is_array($stored) || $pending !== ($state['pending'] ?? [])) {
+        $save($pending);
+    }
+
+    $left = [];
+    foreach ($pending as $name) {
+        if (!isset(COLLECTIONS[$name])) {
+            continue;
+        }
+        $empty = (int) db()->query("SELECT COUNT(*) FROM `$name`")->fetchColumn() === 0;
+        if ($empty && seed_collection($name) === 0) {
+            $left[] = $name; // starter content not available yet: try again next time
+        }
+    }
+
+    if ($left !== $pending) {
+        $save($left);
     }
 }

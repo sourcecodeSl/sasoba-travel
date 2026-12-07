@@ -1,21 +1,60 @@
 # Live layout: the website sits in the web root and the PHP API in ./backend.
 #   /api/...     -> backend/api/...
 #   /uploads/... -> backend/uploads/...
-# Every other unknown path goes to index.html so /destinations etc. work (single-page app).
+#   /sitemap.xml -> backend/sitemap.php
+# Pages prerendered at build time (scripts/prerender.mjs) are served from ./_prerender, so
+# search engines get full HTML. Any other unknown path goes to index.html (single-page app).
 Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .xml .txt
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+  # One address for the whole site: https://sasobatravels.com (no www), so search engines
+  # never see the same page twice.
+  RewriteCond %{HTTP_HOST} ^www\.sasobatravels\.com$ [NC]
+  RewriteRule ^(.*)$ https://sasobatravels.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^sasobatravels\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://sasobatravels.com/$1 [R=301,L]
+
   RewriteRule ^api/(.*)$ backend/api/$1 [L,QSA]
   RewriteRule ^uploads/(.*)$ backend/uploads/$1 [L]
-  # XML sitemap, built from the database on each request
   RewriteRule ^sitemap\.xml$ backend/sitemap.php [L]
+
+  # Prerendered pages. The folder itself is not a public address.
+  RewriteCond %{THE_REQUEST} \s/+_prerender[/?\s] [NC]
+  RewriteRule ^ - [R=404,L]
+  RewriteCond %{DOCUMENT_ROOT}/_prerender/index.html -f
+  RewriteRule ^$ _prerender/index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/_prerender/$1.html -f
+  RewriteRule ^(.+?)/?$ _prerender/$1.html [L]
 
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_URI} !^/backend/
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
+</IfModule>
+
+# Faster pages: compress text files and let browsers cache static files.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>

@@ -18,7 +18,7 @@ export const MARKETS = [
     currency: 'GBP',
     title: 'Sri Lanka Tours & Tailor-Made Holidays from the UK',
     description:
-      'Private Sri Lanka tours and tailor-made holidays for UK travellers: wildlife safaris, cultural journeys and beach escapes with your own chauffeur-guide. Get your free quote.',
+      'Private Sri Lanka tours and tailor-made holidays from the UK: wildlife safaris, culture and beaches with your own chauffeur-guide. Get your free quote.',
     eyebrow: 'Sri Lanka holidays for UK travellers',
     heroTitle: 'Sri Lanka, tailor-made',
     heroAccent: 'for travellers from the UK',
@@ -54,7 +54,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Sri Lanka Rundreisen & individuelle Reisen aus Deutschland',
     description:
-      'Private Sri Lanka Rundreisen und individuelle Reisepakete: Safaris, Kultur und Traumstrände mit eigenem Fahrer-Guide. Jetzt Ihr persönliches Sri Lanka Angebot anfordern.',
+      'Private Sri Lanka Rundreisen nach Maß: Safaris, Kultur und Traumstrände mit eigenem Fahrer-Guide. Jetzt Ihr persönliches Angebot anfordern.',
     eyebrow: 'Sri Lanka Reisen für Reisende aus Deutschland',
     heroTitle: 'Sri Lanka erleben,',
     heroAccent: 'ganz nach Ihren Wünschen',
@@ -90,7 +90,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Circuits au Sri Lanka & voyages sur mesure depuis la France',
     description:
-      'Circuits privés et voyages sur mesure au Sri Lanka : safaris, culture et plages avec votre chauffeur-guide. Demandez votre devis personnalisé pour le Sri Lanka.',
+      'Circuits privés et voyages sur mesure au Sri Lanka : safaris, culture et plages avec chauffeur-guide. Demandez votre devis personnalisé.',
     eyebrow: 'Voyages au Sri Lanka depuis la France',
     heroTitle: 'Le Sri Lanka,',
     heroAccent: 'un voyage sur mesure',
@@ -126,7 +126,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Sri Lanka rondreizen & reizen op maat vanuit Nederland',
     description:
-      'Privé rondreizen en reizen op maat door Sri Lanka: safari’s, cultuur en stranden met je eigen chauffeur-gids. Vraag vandaag je persoonlijke Sri Lanka offerte aan.',
+      'Privé rondreizen en reizen op maat door Sri Lanka: safari’s, cultuur en stranden met eigen chauffeur-gids. Vraag je persoonlijke offerte aan.',
     eyebrow: 'Sri Lanka reizen voor Nederlandse reizigers',
     heroTitle: 'Sri Lanka ontdekken,',
     heroAccent: 'helemaal op maat',
@@ -162,7 +162,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Sri Lanka Rundreisen & individuelle Reisen aus der Schweiz',
     description:
-      'Private Sri Lanka Rundreisen und massgeschneiderte Reisen für Reisende aus der Schweiz: Safaris, Kultur und Strände mit eigenem Fahrer-Guide. Jetzt Offerte anfragen.',
+      'Private Sri Lanka Rundreisen für Reisende aus der Schweiz: Safaris, Kultur und Strände mit eigenem Fahrer-Guide. Jetzt Offerte anfragen.',
     eyebrow: 'Sri Lanka Reisen für Reisende aus der Schweiz',
     heroTitle: 'Sri Lanka erleben,',
     heroAccent: 'massgeschneidert für Sie',
@@ -198,7 +198,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Circuitos por Sri Lanka y viajes a medida desde España',
     description:
-      'Circuitos privados y viajes a medida por Sri Lanka: safaris, cultura y playas con tu propio chófer-guía. Solicita hoy tu presupuesto personalizado para Sri Lanka.',
+      'Circuitos privados y viajes a medida por Sri Lanka: safaris, cultura y playas con chófer-guía propio. Solicita tu presupuesto personalizado.',
     eyebrow: 'Viajes a Sri Lanka desde España',
     heroTitle: 'Sri Lanka,',
     heroAccent: 'un viaje a tu medida',
@@ -234,7 +234,7 @@ export const MARKETS = [
     currency: 'EUR',
     title: 'Tour in Sri Lanka e viaggi su misura dall’Italia',
     description:
-      'Tour privati e viaggi su misura in Sri Lanka: safari, cultura e spiagge con il tuo autista-guida. Richiedi oggi il tuo preventivo personalizzato per lo Sri Lanka.',
+      'Tour privati e viaggi su misura in Sri Lanka: safari, cultura e spiagge con il tuo autista-guida. Richiedi il tuo preventivo personalizzato.',
     eyebrow: 'Viaggi in Sri Lanka dall’Italia',
     heroTitle: 'Lo Sri Lanka,',
     heroAccent: 'un viaggio su misura',

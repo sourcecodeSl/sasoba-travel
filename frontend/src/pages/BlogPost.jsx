@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, UserRound } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, CalendarDays, Check, Link2, UserRound } from 'lucide-react';
+import { FacebookIcon, WhatsAppIcon } from '../components/ui/BrandIcons.jsx';
 import { POSTS } from '../data/blogData.js';
 import { snippet, useSeo } from '../lib/seo.js';
 import PageHero from '../components/layout/PageHero.jsx';
@@ -36,6 +38,43 @@ function parseBody(body = '') {
     flush();
   }
   return blocks;
+}
+
+/** Share links for the article: WhatsApp, Facebook, X, LinkedIn and copy link. */
+function ShareBar({ title }) {
+  const [copied, setCopied] = useState(false);
+  const url = typeof window === 'undefined' ? '' : window.location.origin + window.location.pathname;
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+  const links = [
+    { label: 'Share on WhatsApp', href: `https://wa.me/?text=${t}%20${u}`, icon: <WhatsAppIcon className="h-4 w-4" /> },
+    { label: 'Share on Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}`, icon: <FacebookIcon className="h-4 w-4" /> },
+    { label: 'Share on X', href: `https://twitter.com/intent/tweet?url=${u}&text=${t}`, icon: <span className="text-sm font-bold">𝕏</span> },
+    { label: 'Share on LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, icon: <span className="text-xs font-bold">in</span> },
+  ];
+  const btn = 'grid h-10 w-10 place-items-center rounded-full bg-white text-navy-800 ring-1 ring-navy-900/10 transition hover:bg-navy-900 hover:text-white';
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="mr-2 text-xs font-semibold uppercase tracking-[0.2em] text-navy-800/60">Share this article</span>
+      {links.map((l) => (
+        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} title={l.label} className={btn}>
+          {l.icon}
+        </a>
+      ))}
+      <button
+        type="button"
+        aria-label="Copy link"
+        title="Copy link"
+        className={btn}
+        onClick={() => navigator.clipboard?.writeText(url).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        })}
+      >
+        {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+      </button>
+    </div>
+  );
 }
 
 export default function BlogPost() {
@@ -108,6 +147,9 @@ export default function BlogPost() {
               ))}
             </ul>
           )}
+          <div className="mt-10 border-t border-navy-900/10 pt-8">
+            <ShareBar title={post.title} />
+          </div>
           <Link to="/blog" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-teal hover:underline">
             <ArrowLeft className="h-4 w-4" /> All articles
           </Link>
