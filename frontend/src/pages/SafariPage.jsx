@@ -13,6 +13,7 @@ import SmartImage from '../components/ui/SmartImage.jsx';
 import CountUp from '../components/ui/CountUp.jsx';
 import { fadeUp, stagger } from '../components/ui/Reveal.jsx';
 import { getIcon } from '../components/ui/icons.js';
+import { useSeo } from '../lib/seo.js';
 
 const LAND = ['yala', 'wilpattu', 'udawalawe', 'minneriya', 'sinharaja', 'horton-plains'];
 const SEA = ['mirissa', 'trincomalee', 'kalpitiya'];
@@ -119,6 +120,11 @@ function WildlifeCalendar() {
 }
 
 export default function SafariPage() {
+  useSeo({
+    title: 'Sri Lanka Wildlife Safaris: Yala, Wilpattu & Whale Watching',
+    description: 'Private Sri Lanka wildlife safaris with expert naturalists: leopards in Yala and Wilpattu, elephants at Minneriya and Udawalawe, and whale watching at Mirissa.',
+    path: '/safari',
+  });
   const parks = LAND.map((s) => DESTINATIONS.find((d) => d.slug === s));
   const marine = SEA.map((s) => DESTINATIONS.find((d) => d.slug === s));
   const journeys = PACKAGES.filter((p) => p.styles.includes('Wildlife Safari'));

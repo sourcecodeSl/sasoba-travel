@@ -7,8 +7,14 @@ import { PAGE_IMAGES } from '../data/pagesData.js';
 import PageHero from '../components/layout/PageHero.jsx';
 import CtaBand from '../components/layout/CtaBand.jsx';
 import DestinationCard from '../components/cards/DestinationCard.jsx';
+import { useSeo } from '../lib/seo.js';
 
 export default function DestinationsPage() {
+  useSeo({
+    title: 'Sri Lanka Destinations: Places to Visit',
+    description: 'Explore the best places to visit in Sri Lanka, from Sigiriya and Kandy to Ella, Yala and the south-coast beaches, with travel tips and the best months to go.',
+    path: '/destinations',
+  });
   const [params, setParams] = useSearchParams();
   const region = params.get('region') || 'All';
   const category = params.get('type') || 'All';

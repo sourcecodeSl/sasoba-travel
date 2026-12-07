@@ -10,8 +10,12 @@ const SafariPage = lazy(() => import('./pages/SafariPage.jsx'));
 const CulturalPage = lazy(() => import('./pages/CulturalPage.jsx'));
 const StaysPage = lazy(() => import('./pages/StaysPage.jsx'));
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
+const BlogPage = lazy(() => import('./pages/BlogPage.jsx'));
+const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
+const MarketLanding = lazy(() => import('./pages/MarketLanding.jsx'));
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 import NotFound from './pages/NotFound.jsx';
+import { MARKETS } from './data/markets.js';
 
 export default function App() {
   return (
@@ -28,6 +32,11 @@ export default function App() {
         <Route path="cultural" element={<CulturalPage />} />
         <Route path="stays" element={<StaysPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="blog" element={<BlogPage />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
+        {MARKETS.map((m) => (
+          <Route key={m.code} path={m.code} element={<MarketLanding key={m.code} code={m.code} />} />
+        ))}
         <Route path="*" element={<NotFound />} />
       </Route>
       </Routes>

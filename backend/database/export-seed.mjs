@@ -2,6 +2,7 @@
 //   node backend/database/export-seed.mjs
 import { writeFileSync } from 'node:fs';
 import { DESTINATIONS } from '../../frontend/src/data/destinations.js';
+import { POSTS } from '../../frontend/src/data/blogData.js';
 import { CONTACT, PACKAGES, TESTIMONIALS, INSTAGRAM } from '../../frontend/src/data/siteData.js';
 import {
   PARK_SPECIES,
@@ -23,6 +24,7 @@ const seed = {
   festivals: FESTIVALS,
   culture_experiences: CULTURE_EXPERIENCES,
   stays: STAYS,
+  posts: POSTS,
   contact: {
     ...CONTACT,
     instagram: 'https://instagram.com/',

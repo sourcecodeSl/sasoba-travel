@@ -10,8 +10,14 @@ import PeacockLogo from '../components/ui/PeacockLogo.jsx';
 import CountUp from '../components/ui/CountUp.jsx';
 import Reveal, { fadeUp, stagger } from '../components/ui/Reveal.jsx';
 import { getIcon } from '../components/ui/icons.js';
+import { useSeo } from '../lib/seo.js';
 
 export default function AboutPage() {
+  useSeo({
+    title: 'About Us: Sri Lanka Travel Specialists',
+    description: 'Sasoba Travels is a Sri Lankan travel company creating private, tailor-made tours across the island. Meet the team and see how we plan your journey.',
+    path: '/about',
+  });
   return (
     <>
       <PageHero

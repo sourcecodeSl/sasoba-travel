@@ -5,16 +5,22 @@
 export const unsplash = (id, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-// TODO: replace with the real business contact details before launch.
+// Defaults; the live values come from Admin → Contact Details.
 export const CONTACT = {
   whatsapp: '94770000000', // international format, no "+" or spaces
-  email: 'concierge@sasobatravels.com',
+  // Official WhatsApp Business link. When set, every WhatsApp button opens it.
+  whatsappUrl: 'https://wa.me/message/MA6XB6IQI7JDA1',
+  email: 'info@sasobatravels.com',
   phone: '+94 77 000 0000',
   address: 'Colombo 03, Sri Lanka',
 };
 
+// wa.me/message/… business links carry their own preset message and ignore ?text=,
+// so `text` is only used for the number-based fallback.
 export const whatsappLink = (text = '') =>
-  `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+  CONTACT.whatsappUrl
+    ? CONTACT.whatsappUrl
+    : `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 // Indicative rates vs USD — wire up to a live FX API in production.
 export const CURRENCIES = {
@@ -37,6 +43,7 @@ export const TRANSLATIONS = {
     'nav.safari': 'Wild & Safari',
     'nav.cultural': 'Cultural Escapes',
     'nav.stays': 'Luxury Stays',
+    'nav.blog': 'Blog',
     'nav.about': 'About Us',
     'cta.plan': 'Plan Your Bespoke Trip',
     'hero.eyebrow': 'Bespoke journeys across Ceylon & beyond',
@@ -52,6 +59,7 @@ export const TRANSLATIONS = {
     'nav.safari': 'Wildnis & Safari',
     'nav.cultural': 'Kulturreisen',
     'nav.stays': 'Luxusunterkünfte',
+    'nav.blog': 'Blog',
     'nav.about': 'Über uns',
     'cta.plan': 'Ihre Maßreise planen',
     'hero.eyebrow': 'Maßgeschneiderte Reisen durch Ceylon & die Welt',
@@ -67,6 +75,7 @@ export const TRANSLATIONS = {
     'nav.safari': 'Nature & Safari',
     'nav.cultural': 'Escapades culturelles',
     'nav.stays': 'Séjours de luxe',
+    'nav.blog': 'Blog',
     'nav.about': 'À propos',
     'cta.plan': 'Créer mon voyage sur mesure',
     'hero.eyebrow': 'Voyages sur mesure à Ceylan et au-delà',
@@ -84,6 +93,7 @@ export const NAV_LINKS = [
   { key: 'nav.safari', to: '/safari' },
   { key: 'nav.cultural', to: '/cultural' },
   { key: 'nav.stays', to: '/stays' },
+  { key: 'nav.blog', to: '/blog' },
   { key: 'nav.about', to: '/about' },
 ];
 
@@ -425,6 +435,7 @@ export const FOOTER_LINKS = {
   Company: [
     { label: 'About Sasoba', to: '/about' },
     { label: 'How it works', to: '/about' },
+    { label: 'Travel blog', to: '/blog' },
     { label: 'Traveller stories', to: '/#stories' },
     { label: 'Contact', to: '/about' },
   ],

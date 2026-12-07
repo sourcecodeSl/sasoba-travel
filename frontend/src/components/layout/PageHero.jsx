@@ -67,6 +67,7 @@ export default function PageHero({ image, eyebrow, title, accent, text, crumbs =
               {title}
             </motion.span>
           </span>
+          {accent && ' '}
           {accent && (
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span

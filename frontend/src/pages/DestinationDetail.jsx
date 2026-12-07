@@ -15,11 +15,22 @@ import Reveal, { fadeUp, stagger } from '../components/ui/Reveal.jsx';
 import { WhatsAppIcon } from '../components/ui/BrandIcons.jsx';
 import EnquiryModal from '../components/enquiry/EnquiryModal.jsx';
 import NotFound from './NotFound.jsx';
+import { snippet, useSeo } from '../lib/seo.js';
 
 export default function DestinationDetail() {
   const { slug } = useParams();
   const [enquire, setEnquire] = useState(false);
   const d = findDestination(slug);
+  useSeo(
+    d
+      ? {
+          title: `${d.name}, Sri Lanka: Travel Guide & Tours`,
+          description: snippet(`${d.tagline ? `${d.tagline}. ` : ''}${d.intro}`),
+          path: `/destinations/${d.slug}`,
+          image: d.image,
+        }
+      : { title: 'Page not found', noindex: true }
+  );
   if (!d) return <NotFound />;
 
   const journeys = PACKAGES.filter((p) => p.destinations?.includes(d.slug));

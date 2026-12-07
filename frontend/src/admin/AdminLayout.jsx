@@ -3,6 +3,7 @@ import { NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BedDouble,
+  Newspaper,
   ExternalLink,
   Inbox,
   Info,
@@ -37,6 +38,7 @@ const NAV = [
       { to: '/admin/journeys', label: 'Curated Journeys', icon: Route },
       { to: '/admin/cultural', label: 'Cultural Escapes', icon: Landmark },
       { to: '/admin/stays', label: 'Luxury Stays', icon: BedDouble },
+      { to: '/admin/blog', label: 'Blog', icon: Newspaper },
       { to: '/admin/about', label: 'About Us', icon: Info },
     ],
   },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, BedDouble, Database, ExternalLink, Inbox, Landmark, MapPinned, MessageSquareQuote, PhoneCall, Route, Sparkles } from 'lucide-react';
+import { ArrowRight, BedDouble, Database, ExternalLink, Inbox, Landmark, MapPinned, MessageSquareQuote, Newspaper, PhoneCall, Route, Sparkles } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../AuthContext.jsx';
 import { STATUS, timeAgo } from './EnquiriesPage.jsx';
@@ -89,6 +89,7 @@ const CONTENT = [
   { key: 'destinations', label: 'Destinations', icon: MapPinned, to: '/admin/destinations' },
   { key: 'journeys', label: 'Journeys', icon: Route, to: '/admin/journeys' },
   { key: 'stays', label: 'Luxury stays', icon: BedDouble, to: '/admin/stays' },
+  { key: 'posts', label: 'Blog articles', icon: Newspaper, to: '/admin/blog' },
   { key: 'testimonials', label: 'Travel stories', icon: MessageSquareQuote, to: '/admin/stories' },
   { key: 'moments', label: 'Sasoba moments', icon: Sparkles, to: '/admin/moments' },
   { key: 'festivals', label: 'Festivals', icon: Landmark, to: '/admin/cultural' },

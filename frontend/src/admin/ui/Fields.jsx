@@ -402,7 +402,7 @@ export function FieldInput({ field, value, onChange, options }) {
       return (
         <>
           <input
-            type={field.type === 'email' ? 'email' : field.type === 'url' ? 'url' : 'text'}
+            type={['email', 'url', 'date'].includes(field.type) ? field.type : 'text'}
             value={value ?? ''}
             maxLength={255}
             onChange={(e) => onChange(e.target.value)}

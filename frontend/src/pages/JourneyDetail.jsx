@@ -15,6 +15,7 @@ import Stars from '../components/ui/Stars.jsx';
 import { TripadvisorBadge, WhatsAppIcon } from '../components/ui/BrandIcons.jsx';
 import EnquiryModal from '../components/enquiry/EnquiryModal.jsx';
 import NotFound from './NotFound.jsx';
+import { snippet, useSeo } from '../lib/seo.js';
 
 const INCLUDED = [
   'Private air-conditioned vehicle with SLTDA-licensed chauffeur-guide',
@@ -31,6 +32,16 @@ export default function JourneyDetail() {
   const { formatPrice } = useLocale();
   const [enquire, setEnquire] = useState(false);
   const pkg = findPackage(id);
+  useSeo(
+    pkg
+      ? {
+          title: `${pkg.title}: ${pkg.days}-Day Sri Lanka Tour`,
+          description: snippet(`${pkg.days}-day private Sri Lanka tour${pkg.route?.length ? `: ${pkg.route.join(', ')}` : ''}. ${(pkg.highlights || []).join('. ')}`),
+          path: `/journeys/${pkg.id}`,
+          image: pkg.image,
+        }
+      : { title: 'Page not found', noindex: true }
+  );
   if (!pkg) return <NotFound />;
 
   const places = (pkg.destinations || []).map(findDestination).filter(Boolean);

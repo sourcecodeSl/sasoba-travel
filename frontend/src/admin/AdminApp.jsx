@@ -44,6 +44,7 @@ function Gate() {
         <Route path="journeys" element={<CollectionPage key="journeys" name="journeys" />} />
         <Route path="cultural" element={<CulturalAdmin />} />
         <Route path="stays" element={<CollectionPage key="stays" name="stays" />} />
+        <Route path="blog" element={<CollectionPage key="posts" name="posts" />} />
         <Route path="about" element={<SettingsPage key="about" settingKey="about" />} />
         <Route path="contact" element={<SettingsPage key="contact" settingKey="contact" />} />
         <Route path="account" element={<AccountPage />} />

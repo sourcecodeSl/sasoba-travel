@@ -1,0 +1,222 @@
+[
+  {
+    "path": "/",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "en",
+      "title": "Sasoba Travels | Private Sri Lanka Tours & Tailor-Made Holidays",
+      "description": "Explore Sri Lanka with Sasoba Travels. Discover private tours, tailor-made holiday packages, wildlife safaris, cultural experiences and beautiful beach destinations. Get your personalized Sri Lanka tour quote today.",
+      "canonical": "http://localhost:4173/",
+      "hreflang": [
+        "x-default → http://localhost:4173/",
+        "en-GB → http://localhost:4173/en/",
+        "de-DE → http://localhost:4173/de/",
+        "fr-FR → http://localhost:4173/fr/",
+        "nl-NL → http://localhost:4173/nl/",
+        "de-CH → http://localhost:4173/de-ch/",
+        "es-ES → http://localhost:4173/es/",
+        "it-IT → http://localhost:4173/it/"
+      ],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: Sasoba Travels | Private Sri Lanka Tours & Tailor-Made Holidays",
+        "og:description: Explore Sri Lanka with Sasoba Travels. Discover private tours, tailor-made holiday packages, wildlife safaris, cultural experiences and beautiful beach destinations. Get your personalized Sri Lanka tour quote today.",
+        "og:image: http://localhost:4173/brand/sasoba-logo-og.png",
+        "og:url: http://localhost:4173/",
+        "og:locale: en"
+      ],
+      "jsonld": [
+        "TravelAgency"
+      ],
+      "h1": [
+        "Experience the Worldin Full Feather"
+      ]
+    }
+  },
+  {
+    "path": "/de/",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "de-DE",
+      "title": "Sri Lanka Rundreisen & individuelle Reisen aus Deutschland | Sasoba Travels",
+      "description": "Private Sri Lanka Rundreisen und individuelle Reisepakete: Safaris, Kultur und Traumstrände mit eigenem Fahrer-Guide. Jetzt Ihr persönliches Sri Lanka Angebot anfordern.",
+      "canonical": "http://localhost:4173/de/",
+      "hreflang": [
+        "x-default → http://localhost:4173/",
+        "en-GB → http://localhost:4173/en/",
+        "de-DE → http://localhost:4173/de/",
+        "fr-FR → http://localhost:4173/fr/",
+        "nl-NL → http://localhost:4173/nl/",
+        "de-CH → http://localhost:4173/de-ch/",
+        "es-ES → http://localhost:4173/es/",
+        "it-IT → http://localhost:4173/it/"
+      ],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: Sri Lanka Rundreisen & individuelle Reisen aus Deutschland | Sasoba Travels",
+        "og:description: Private Sri Lanka Rundreisen und individuelle Reisepakete: Safaris, Kultur und Traumstrände mit eigenem Fahrer-Guide. Jetzt Ihr persönliches Sri Lanka Angebot anfordern.",
+        "og:image: http://localhost:4173/brand/sasoba-logo-og.png",
+        "og:url: http://localhost:4173/de/",
+        "og:locale: de_DE"
+      ],
+      "jsonld": [
+        "TravelAgency",
+        "WebPage"
+      ],
+      "h1": [
+        "Sri Lanka erleben,ganz nach Ihren Wünschen"
+      ]
+    }
+  },
+  {
+    "path": "/de-ch/",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "de-CH",
+      "title": "Sri Lanka Rundreisen & individuelle Reisen aus der Schweiz | Sasoba Travels",
+      "description": "Private Sri Lanka Rundreisen und massgeschneiderte Reisen für Reisende aus der Schweiz: Safaris, Kultur und Strände mit eigenem Fahrer-Guide. Jetzt Offerte anfragen.",
+      "canonical": "http://localhost:4173/de-ch/",
+      "hreflang": [
+        "x-default → http://localhost:4173/",
+        "en-GB → http://localhost:4173/en/",
+        "de-DE → http://localhost:4173/de/",
+        "fr-FR → http://localhost:4173/fr/",
+        "nl-NL → http://localhost:4173/nl/",
+        "de-CH → http://localhost:4173/de-ch/",
+        "es-ES → http://localhost:4173/es/",
+        "it-IT → http://localhost:4173/it/"
+      ],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: Sri Lanka Rundreisen & individuelle Reisen aus der Schweiz | Sasoba Travels",
+        "og:description: Private Sri Lanka Rundreisen und massgeschneiderte Reisen für Reisende aus der Schweiz: Safaris, Kultur und Strände mit eigenem Fahrer-Guide. Jetzt Offerte anfragen.",
+        "og:image: http://localhost:4173/brand/sasoba-logo-og.png",
+        "og:url: http://localhost:4173/de-ch/",
+        "og:locale: de_CH"
+      ],
+      "jsonld": [
+        "TravelAgency",
+        "WebPage"
+      ],
+      "h1": [
+        "Sri Lanka erleben,massgeschneidert für Sie"
+      ]
+    }
+  },
+  {
+    "path": "/blog",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "en",
+      "title": "Sri Lanka Travel Blog: Guides, Itineraries & Tips | Sasoba Travels",
+      "description": "Sri Lanka travel guides from the Sasoba Travels team: the best time to visit, safari tips, beach guides and tailor-made itinerary ideas.",
+      "canonical": "http://localhost:4173/blog",
+      "hreflang": [],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: Sri Lanka Travel Blog: Guides, Itineraries & Tips | Sasoba Travels",
+        "og:description: Sri Lanka travel guides from the Sasoba Travels team: the best time to visit, safari tips, beach guides and tailor-made itinerary ideas.",
+        "og:image: http://localhost:4173/brand/sasoba-logo-og.png",
+        "og:url: http://localhost:4173/blog",
+        "og:locale: en"
+      ],
+      "jsonld": [
+        "TravelAgency",
+        "Blog"
+      ],
+      "h1": [
+        "Sri Lanka travelguides & stories"
+      ]
+    }
+  },
+  {
+    "path": "/blog/best-time-to-visit-sri-lanka",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "en",
+      "title": "The Best Time to Visit Sri Lanka: A Month-by-Month Guide | Sasoba Travels",
+      "description": "Sri Lanka has two monsoons, which means there is always a sunny coast somewhere. Here is how to pick the right months for beaches, safaris and the hill…",
+      "canonical": "http://localhost:4173/blog/best-time-to-visit-sri-lanka",
+      "hreflang": [],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: article",
+        "og:title: The Best Time to Visit Sri Lanka: A Month-by-Month Guide | Sasoba Travels",
+        "og:description: Sri Lanka has two monsoons, which means there is always a sunny coast somewhere. Here is how to pick the right months for beaches, safaris and the hill…",
+        "og:image: http://localhost:4173/images/places/mirissa.jpg",
+        "og:url: http://localhost:4173/blog/best-time-to-visit-sri-lanka",
+        "og:locale: en"
+      ],
+      "jsonld": [
+        "TravelAgency",
+        "BlogPosting"
+      ],
+      "h1": [
+        "The Best Time to Visit Sri Lanka: A Month-by-Month Guide"
+      ]
+    }
+  },
+  {
+    "path": "/destinations/sigiriya",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "en",
+      "title": "Sigiriya, Sri Lanka: Travel Guide & Tours | Sasoba Travels",
+      "description": "The Lion Rock fortress in the sky. Rising 200 metres from the jungle, Sigiriya was the 5th-century palace of King Kashyapa. Climb past the famous…",
+      "canonical": "http://localhost:4173/destinations/sigiriya",
+      "hreflang": [],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: Sigiriya, Sri Lanka: Travel Guide & Tours | Sasoba Travels",
+        "og:description: The Lion Rock fortress in the sky. Rising 200 metres from the jungle, Sigiriya was the 5th-century palace of King Kashyapa. Climb past the famous…",
+        "og:image: http://localhost:4173/images/places/sigiriya.jpg",
+        "og:url: http://localhost:4173/destinations/sigiriya",
+        "og:locale: en"
+      ],
+      "jsonld": [
+        "TravelAgency"
+      ],
+      "h1": [
+        "SigiriyaThe Lion Rock fortress in the sky"
+      ]
+    }
+  },
+  {
+    "path": "/journeys/royal-heritage",
+    "seo": 100,
+    "failed": [],
+    "head": {
+      "lang": "en",
+      "title": "The Royal Heritage & Misty Hills: 9-Day Sri Lanka Tour | Sasoba Travels",
+      "description": "9-day private Sri Lanka tour: Sigiriya, Kandy, Nuwara Eliya. Private dawn climb of Sigiriya Lion Rock. Temple of the Tooth evening puja with a scholar.…",
+      "canonical": "http://localhost:4173/journeys/royal-heritage",
+      "hreflang": [],
+      "og": [
+        "og:site_name: Sasoba Travels",
+        "og:type: website",
+        "og:title: The Royal Heritage & Misty Hills: 9-Day Sri Lanka Tour | Sasoba Travels",
+        "og:description: 9-day private Sri Lanka tour: Sigiriya, Kandy, Nuwara Eliya. Private dawn climb of Sigiriya Lion Rock. Temple of the Tooth evening puja with a scholar.…",
+        "og:image: https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=1400&q=80",
+        "og:url: http://localhost:4173/journeys/royal-heritage",
+        "og:locale: en"
+      ],
+      "jsonld": [
+        "TravelAgency"
+      ],
+      "h1": [
+        "The Royal Heritage & Misty Hills"
+      ]
+    }
+  }
+]

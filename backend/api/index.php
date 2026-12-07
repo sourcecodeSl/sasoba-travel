@@ -4,6 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 require __DIR__ . '/../src/auth.php';
 require __DIR__ . '/../src/content.php';
+require __DIR__ . '/../src/schema.php';
 
 cors();
 header('X-Content-Type-Options: nosniff');
@@ -68,6 +69,11 @@ $routes = [
     ['PUT', 'admin/content/{name}/{id}', 'collection_update'],
     ['DELETE', 'admin/content/{name}/{id}', 'collection_delete'],
 ];
+
+// Content routes need every content table; creates any added since the last deploy (e.g. the blog).
+if ($path === 'public/content' || ($parts[0] ?? '') === 'admin') {
+    ensure_schema();
+}
 
 $pathMatched = false;
 foreach ($routes as [$m, $pattern, $handler]) {

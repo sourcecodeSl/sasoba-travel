@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUp, BadgeCheck, Download, Lock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { CONTACT, FOOTER_LINKS, whatsappLink } from '../data/siteData.js';
+import { MARKETS } from '../data/markets.js';
 import FooterHorizon from './FooterHorizon.jsx';
 import PeacockLogo, { Wordmark as BrandWordmark } from './ui/PeacockLogo.jsx';
 import FeatherParticles from './ui/FeatherParticles.jsx';
@@ -354,6 +355,15 @@ export default function Footer() {
             <TripadvisorBadge />
           </motion.div>
         </motion.div>
+
+        <nav aria-label="Sasoba Travels in your language" className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/50">
+          <span className="font-semibold uppercase tracking-[0.25em] text-sun">Worldwide</span>
+          {MARKETS.map((m) => (
+            <Link key={m.code} to={m.path} hrefLang={m.hreflang} className="transition-colors hover:text-white">
+              <span aria-hidden>{m.flag}</span> {m.label}
+            </Link>
+          ))}
+        </nav>
 
         <Wordmark progress={scrollYProgress} />
 

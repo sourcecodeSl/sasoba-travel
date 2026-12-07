@@ -5,6 +5,7 @@ import { PAGE_IMAGES } from '../data/pagesData.js';
 import PageHero from '../components/layout/PageHero.jsx';
 import CtaBand from '../components/layout/CtaBand.jsx';
 import JourneyCard from '../components/cards/JourneyCard.jsx';
+import { useSeo } from '../lib/seo.js';
 
 const DURATIONS = [
   { id: 'all', label: 'Any length', test: () => true },
@@ -29,6 +30,11 @@ function Pill({ group, active, onClick, children }) {
 }
 
 export default function JourneysPage() {
+  useSeo({
+    title: 'Sri Lanka Tour Packages & Private Journeys',
+    description: 'Private, fully flexible Sri Lanka tour packages: cultural journeys, wildlife safaris, honeymoons and beach holidays, each tailor-made around you.',
+    path: '/journeys',
+  });
   const [style, setStyle] = useState('All');
   const [duration, setDuration] = useState('all');
 

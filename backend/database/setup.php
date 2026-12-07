@@ -16,32 +16,21 @@ if (PHP_SAPI !== 'cli') {
 
 require __DIR__ . '/../src/bootstrap.php';
 require __DIR__ . '/../src/content.php';
+require __DIR__ . '/../src/schema.php';
 
-$sql = file_get_contents(__DIR__ . '/schema.sql');
-foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
-    if (preg_match('/^\s*(--.*\n\s*)*$/', $statement)) {
-        continue;
-    }
-    db()->exec($statement);
-}
+run_schema();
 echo "✓ Tables ready\n";
 
-$seed = json_decode(file_get_contents(__DIR__ . '/seed.json'), true);
+$seed = read_seed();
 
-foreach (COLLECTIONS as $name => $def) {
-    $count = (int) db()->query("SELECT COUNT(*) FROM `$name`")->fetchColumn();
-    if ($count > 0 || empty($seed[$name])) {
+foreach (array_keys(COLLECTIONS) as $name) {
+    $added = seed_collection($name);
+    if ($added) {
+        echo "✓ $name: loaded $added rows\n";
+    } else {
+        $count = (int) db()->query("SELECT COUNT(*) FROM `$name`")->fetchColumn();
         echo "• $name: kept existing ($count rows)\n";
-        continue;
     }
-    foreach ($seed[$name] as $i => $item) {
-        $row = api_to_row($def, $item, true);
-        $row['sort_order'] = $i + 1;
-        $cols = array_keys($row);
-        db()->prepare("INSERT INTO `$name` (`" . implode('`, `', $cols) . '`) VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')
-            ->execute(array_values($row));
-    }
-    echo '✓ ' . $name . ': loaded ' . count($seed[$name]) . " rows\n";
 }
 
 foreach (SETTINGS as $key) {

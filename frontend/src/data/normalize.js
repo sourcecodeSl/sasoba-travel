@@ -70,3 +70,16 @@ export const normalizeStay = (s = {}) => ({
 
 export const normalizeFestival = (f = {}) => ({ ...f, name: str(f.name, 'Festival'), month: str(f.month), place: str(f.place), text: str(f.text) });
 export const normalizeExperience = (e = {}) => ({ ...e, title: str(e.title, 'Experience'), text: str(e.text), icon: str(e.icon, 'Sparkles') });
+
+export const normalizePost = (p = {}) => ({
+  ...p,
+  slug: str(p.slug, 'new-post'),
+  title: str(p.title, 'Untitled post'),
+  excerpt: str(p.excerpt),
+  body: str(p.body),
+  image: str(p.image),
+  category: str(p.category, 'Travel Guides'),
+  author: str(p.author, 'Sasoba Travels'),
+  publishedOn: str(p.publishedOn),
+  tags: arr(p.tags),
+});

@@ -2,6 +2,7 @@
 // in place, so every page keeps importing the same arrays. If the API is unreachable the
 // site falls back to the built-in content, so it never shows an empty page.
 import { DESTINATIONS } from './destinations.js';
+import { POSTS } from './blogData.js';
 import { CONTACT, DESTINATIONS as DESTINATION_NAMES, INSTAGRAM, PACKAGES, TESTIMONIALS } from './siteData.js';
 import {
   ABOUT_STEPS,
@@ -20,6 +21,7 @@ import {
   normalizeFestival,
   normalizeJourney,
   normalizeMoment,
+  normalizePost,
   normalizeStay,
   normalizeTestimonial,
 } from './normalize.js';
@@ -50,6 +52,7 @@ export async function loadContent(timeoutMs = 3500) {
     replace(FESTIVALS, data.festivals?.map(normalizeFestival));
     replace(CULTURE_EXPERIENCES, data.culture_experiences?.map(normalizeExperience));
     replace(STAYS, data.stays?.map(normalizeStay));
+    replace(POSTS, data.posts?.map(normalizePost));
     replace(ETIQUETTE, data.etiquette?.filter(Boolean));
     if (data.contact) Object.assign(CONTACT, data.contact);
     if (data.about) {

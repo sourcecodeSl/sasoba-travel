@@ -13,8 +13,14 @@ import PhotoCredit from '../components/ui/PhotoCredit.jsx';
 import FestivalCard from '../components/cards/FestivalCard.jsx';
 import ExperienceCard from '../components/cards/ExperienceCard.jsx';
 import Reveal, { fadeUp, stagger } from '../components/ui/Reveal.jsx';
+import { useSeo } from '../lib/seo.js';
 
 export default function CulturalPage() {
+  useSeo({
+    title: 'Sri Lanka Cultural Tours: Ancient Cities, Temples & Festivals',
+    description: 'Discover Sri Lanka’s culture on a private tour: Sigiriya, Kandy, Anuradhapura and Polonnaruwa, colourful festivals and authentic local experiences.',
+    path: '/cultural',
+  });
   const sites = DESTINATIONS.filter((d) => d.categories.includes('Culture')).slice(0, 9);
   const journeys = PACKAGES.filter((p) => p.styles.includes('Cultural'));
 

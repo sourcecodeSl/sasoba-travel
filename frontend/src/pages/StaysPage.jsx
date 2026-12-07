@@ -11,8 +11,14 @@ import SectionHeading from '../components/ui/SectionHeading.jsx';
 import { fadeUp, stagger } from '../components/ui/Reveal.jsx';
 import { getIcon } from '../components/ui/icons.js';
 import { WhatsAppIcon } from '../components/ui/BrandIcons.jsx';
+import { useSeo } from '../lib/seo.js';
 
 export default function StaysPage() {
+  useSeo({
+    title: 'Luxury Hotels & Boutique Stays in Sri Lanka',
+    description: 'Hand-picked luxury hotels, boutique villas, tea bungalows and safari lodges across Sri Lanka, chosen by our team for your tailor-made holiday.',
+    path: '/stays',
+  });
   const [tier, setTier] = useState('all');
   const list = STAYS.filter((s) => tier === 'all' || s.tier === tier);
 

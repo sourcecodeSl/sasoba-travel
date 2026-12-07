@@ -51,6 +51,14 @@ const COLLECTIONS = [
         'required' => ['title', 'tier'],
         'search' => ['title', 'location', 'tier'],
     ],
+    'posts' => [
+        'fields' => [
+            'slug' => 'slug', 'title' => 'str', 'excerpt' => 'text', 'body' => 'text', 'image' => 'str',
+            'category' => 'str', 'author' => 'str', 'publishedOn' => 'str', 'tags' => 'json',
+        ],
+        'required' => ['slug', 'title', 'body'],
+        'search' => ['title', 'category', 'excerpt'],
+    ],
 ];
 
 /** Single-document settings, each validated as an object/array. */
@@ -287,6 +295,11 @@ function setting_put(string $key): void
             fail('Please enter a valid email address.', 422);
         }
         $value['whatsapp'] = preg_replace('/\D+/', '', (string) ($value['whatsapp'] ?? ''));
+        $waUrl = trim((string) ($value['whatsappUrl'] ?? ''));
+        if ($waUrl !== '' && !preg_match('#^https://(wa\.me|api\.whatsapp\.com|whatsapp\.com)/#i', $waUrl)) {
+            fail('The WhatsApp link must start with https://wa.me/', 422);
+        }
+        $value['whatsappUrl'] = $waUrl;
     }
     $json = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (strlen($json) > 200000) {

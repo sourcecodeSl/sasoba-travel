@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import PeacockLogo from '../components/ui/PeacockLogo.jsx';
+import { useSeo } from '../lib/seo.js';
 
 export default function NotFound() {
+  useSeo({ title: 'Page not found', noindex: true });
   return (
     <section className="grid min-h-[85svh] place-items-center bg-navy-950 px-4 pt-28 pb-16 text-center text-white">
       <div className="flex flex-col items-center">

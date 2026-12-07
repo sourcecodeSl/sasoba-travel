@@ -1,5 +1,6 @@
 import { CATEGORIES, REGIONS } from '../data/destinations.js';
 import { BUILDER, TRAVEL_STYLES } from '../data/siteData.js';
+import { BLOG_CATEGORIES } from '../data/blogData.js';
 
 /**
  * Crop frames: the exact shape each photo is shown in on the website.
@@ -11,6 +12,7 @@ export const FRAMES = {
   destination: { aspect: 16 / 10, width: 2000, label: 'Destination card and page banner (wide)', safe: '35%' },
   journey: { aspect: 3 / 2, width: 2000, label: 'Journey cards and banner. Keep the subject near the centre', safe: '45%' },
   stay: { aspect: 16 / 10, width: 1600, label: 'Luxury stay card (wide)' },
+  post: { aspect: 16 / 10, width: 2000, label: 'Blog card and article banner (wide)', safe: '40%' },
 };
 
 const textItem = [
@@ -235,6 +237,35 @@ export const COLLECTIONS = {
       },
     ],
   },
+
+  posts: {
+    title: 'Blog',
+    singular: 'article',
+    preview: (i) => `/blog/${i.slug}`,
+    description: 'Articles on the Blog page (/blog). Newest date first. Each article gets its own page and is added to the sitemap automatically.',
+    list: { image: 'image', title: 'title', subtitle: (i) => [i.category, i.publishedOn].filter(Boolean).join(' · ') },
+    sections: [
+      {
+        title: 'Article',
+        fields: [
+          { key: 'title', label: 'Title', required: true, placeholder: 'The Best Time to Visit Sri Lanka', span: 'full', max: 70, hint: 'Shown in Google results. Keep it under about 60 characters.' },
+          { key: 'slug', label: 'URL slug', required: true, slugFrom: 'title', hint: '/blog/your-slug' },
+          { key: 'publishedOn', label: 'Date', type: 'date' },
+          { key: 'category', label: 'Category', type: 'select', options: BLOG_CATEGORIES.map((c) => ({ value: c, label: c })) },
+          { key: 'author', label: 'Author', placeholder: 'Sasoba Travels' },
+          { key: 'excerpt', label: 'Summary', type: 'textarea', rows: 3, span: 'full', max: 160, hint: 'Used on the blog card and as the Google description.' },
+          { key: 'image', label: 'Cover photo', type: 'image', span: 'full', frame: FRAMES.post },
+        ],
+      },
+      {
+        title: 'Content',
+        fields: [
+          { key: 'body', label: 'Article text', type: 'textarea', required: true, rows: 18, span: 'full', hint: 'Leave a blank line between paragraphs. Start a line with "## " for a heading and "- " for a bullet point.' },
+          { key: 'tags', label: 'Tags', type: 'list', placeholder: 'safari', span: 'full' },
+        ],
+      },
+    ],
+  },
 };
 
 export const SETTINGS = {
@@ -245,9 +276,10 @@ export const SETTINGS = {
       {
         title: 'How guests reach you',
         fields: [
+          { key: 'whatsappUrl', label: 'Official WhatsApp link', type: 'url', placeholder: 'https://wa.me/message/…', hint: 'All WhatsApp buttons open this link. Leave empty to use the number below.', span: 'full' },
           { key: 'whatsapp', label: 'WhatsApp number', placeholder: '94771234567', hint: 'Country code, digits only' },
           { key: 'phone', label: 'Phone (as displayed)', placeholder: '+94 77 123 4567' },
-          { key: 'email', label: 'Email', type: 'email', placeholder: 'concierge@sasobatravels.com' },
+          { key: 'email', label: 'Email', type: 'email', placeholder: 'info@sasobatravels.com' },
           { key: 'hours', label: 'Availability', placeholder: 'Our concierge replies 24/7 on WhatsApp' },
           { key: 'address', label: 'Address', type: 'textarea', rows: 2, span: 'full' },
         ],
