@@ -140,3 +140,19 @@
     transform: scaleX(1);
   }
 }
+
+/* Tour agreement: clean A4 print (/agreement/:token and the admin preview) */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .agreement-doc {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

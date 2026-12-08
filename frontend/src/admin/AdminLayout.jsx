@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   BedDouble,
   Newspaper,
+  FileSignature,
   ExternalLink,
   Inbox,
   Info,
@@ -23,7 +24,7 @@ import { useAuth } from './AuthContext.jsx';
 import { api } from './api.js';
 
 const NAV = [
-  { heading: null, items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }, { to: '/admin/enquiries', label: 'Enquiries', icon: Inbox, badge: true }] },
+  { heading: null, items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }, { to: '/admin/enquiries', label: 'Enquiries', icon: Inbox, badge: 'enquiries' }, { to: '/admin/bookings', label: 'Tour Bookings', icon: FileSignature, badge: 'bookings' }] },
   {
     heading: 'Home page',
     items: [
@@ -45,7 +46,7 @@ const NAV = [
   { heading: 'Settings', items: [{ to: '/admin/contact', label: 'Contact Details', icon: PhoneCall }, { to: '/admin/account', label: 'Your Account', icon: UserCog }] },
 ];
 
-function Sidebar({ newCount, onNavigate }) {
+function Sidebar({ counts, onNavigate }) {
   const { admin, signOut } = useAuth();
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-navy-950 text-white">
@@ -91,9 +92,9 @@ function Sidebar({ newCount, onNavigate }) {
                         )}
                         <Icon className={`relative h-4.5 w-4.5 ${isActive ? 'text-sun' : ''}`} />
                         <span className="relative flex-1 font-medium">{label}</span>
-                        {badge && newCount > 0 && (
+                        {badge && counts[badge] > 0 && (
                           <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="relative grid h-5 min-w-5 place-items-center rounded-full bg-sunset px-1.5 text-[10px] font-bold text-white">
-                            {newCount}
+                            {counts[badge]}
                           </motion.span>
                         )}
                       </>
@@ -129,15 +130,20 @@ export default function AdminLayout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [open, setOpen] = useState(false);
-  const [newCount, setNewCount] = useState(0);
+  const [counts, setCounts] = useState({ enquiries: 0, bookings: 0 });
+  const newCount = counts.enquiries + counts.bookings;
 
-  // Poll for new enquiries so the badge stays fresh.
+  // Poll for new enquiries and newly signed agreements so the badges stay fresh.
   useEffect(() => {
     let alive = true;
-    const tick = () =>
+    const tick = () => {
       api('admin/enquiries?status=new')
-        .then((d) => alive && setNewCount(d.counts?.new ?? 0))
+        .then((d) => alive && setCounts((c) => ({ ...c, enquiries: d.counts?.new ?? 0 })))
         .catch(() => {});
+      api('admin/bookings?status=signed')
+        .then((d) => alive && setCounts((c) => ({ ...c, bookings: d.unseenSigned ?? 0 })))
+        .catch(() => {});
+    };
     tick();
     const id = setInterval(tick, 60000);
     return () => {
@@ -151,7 +157,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-cream">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-68 lg:block">
-        <Sidebar newCount={newCount} />
+        <Sidebar counts={counts} />
       </aside>
 
       {/* Mobile top bar + drawer */}
@@ -169,7 +175,7 @@ export default function AdminLayout() {
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="absolute inset-0 bg-navy-950/60" onClick={() => setOpen(false)} />
             <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'spring', stiffness: 300, damping: 32 }} className="absolute inset-y-0 left-0 w-72">
-              <Sidebar newCount={newCount} onNavigate={() => setOpen(false)} />
+              <Sidebar counts={counts} onNavigate={() => setOpen(false)} />
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="absolute top-5 -right-12 rounded-full bg-white p-2 text-navy-900">
                 <X className="h-5 w-5" />
               </button>

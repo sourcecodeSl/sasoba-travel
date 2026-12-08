@@ -8,6 +8,7 @@ import AdminLayout from './AdminLayout.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import EnquiriesPage from './pages/EnquiriesPage.jsx';
+import BookingsPage from './pages/BookingsPage.jsx';
 import CollectionPage from './pages/CollectionPage.jsx';
 import CulturalAdmin from './pages/CulturalAdmin.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
@@ -38,6 +39,7 @@ function Gate() {
       <Route element={<AdminLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="enquiries" element={<EnquiriesPage />} />
+        <Route path="bookings" element={<BookingsPage />} />
         <Route path="stories" element={<CollectionPage key="testimonials" name="testimonials" />} />
         <Route path="moments" element={<CollectionPage key="moments" name="moments" />} />
         <Route path="destinations" element={<CollectionPage key="destinations" name="destinations" />} />

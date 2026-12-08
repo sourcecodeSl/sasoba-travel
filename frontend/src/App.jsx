@@ -14,6 +14,7 @@ const BlogPage = lazy(() => import('./pages/BlogPage.jsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const MarketLanding = lazy(() => import('./pages/MarketLanding.jsx'));
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+const AgreementPage = lazy(() => import('./pages/AgreementPage.jsx'));
 import NotFound from './pages/NotFound.jsx';
 import { MARKETS } from './data/markets.js';
 
@@ -22,6 +23,7 @@ export default function App() {
     <Suspense fallback={<div className="min-h-screen bg-navy-950" />}>
       <Routes>
         <Route path="admin/*" element={<AdminApp />} />
+        <Route path="agreement/:token" element={<AgreementPage />} />
         <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="destinations" element={<DestinationsPage />} />

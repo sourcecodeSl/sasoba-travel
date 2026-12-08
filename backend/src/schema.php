@@ -49,6 +49,9 @@ function seed_collection(string $name): int
 /** Content types added after the first release: filled with starter content on servers that are upgraded. */
 const SEED_ON_UPGRADE = ['posts'];
 
+/** Tables with no starter content that later releases added (created on the next request). */
+const EXTRA_TABLES = ['bookings'];
+
 /**
  * Creates any missing content table and fills it with its starter content.
  * A new table stays "pending" until its starter content has actually been loaded: during an
@@ -58,7 +61,7 @@ function ensure_schema(): void
 {
     $have = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
     $missing = array_values(array_diff(array_keys(COLLECTIONS), $have));
-    if ($missing) {
+    if ($missing || array_diff(EXTRA_TABLES, $have)) {
         run_schema();
     }
 

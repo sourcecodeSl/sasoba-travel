@@ -5,6 +5,7 @@ require __DIR__ . '/../src/bootstrap.php';
 require __DIR__ . '/../src/auth.php';
 require __DIR__ . '/../src/content.php';
 require __DIR__ . '/../src/schema.php';
+require __DIR__ . '/../src/bookings.php';
 
 cors();
 header('X-Content-Type-Options: nosniff');
@@ -27,6 +28,11 @@ function route(string $pattern, array $parts): ?array
                 return null;
             }
             $args[] = (int) $parts[$i];
+        } elseif ($seg === '{token}') {
+            if (!preg_match('/^[a-f0-9]{48}$/', $parts[$i])) {
+                return null;
+            }
+            $args[] = $parts[$i];
         } elseif ($seg === '{name}') {
             if (!preg_match('/^[a-z_]+$/', $parts[$i])) {
                 return null;
@@ -45,6 +51,8 @@ $routes = [
     // Public
     ['GET', 'public/content', 'public_content'],
     ['POST', 'public/enquiries', 'enquiry_submit'],
+    ['GET', 'public/agreements/{token}', 'agreement_get'],
+    ['POST', 'public/agreements/{token}/sign', 'agreement_sign'],
 
     // Auth
     ['GET', 'auth/status', 'auth_status'],
@@ -60,6 +68,11 @@ $routes = [
     ['GET', 'admin/enquiries', 'enquiry_list'],
     ['PUT', 'admin/enquiries/{id}', 'enquiry_update'],
     ['DELETE', 'admin/enquiries/{id}', 'enquiry_delete'],
+    ['GET', 'admin/bookings', 'booking_list'],
+    ['POST', 'admin/bookings', 'booking_create'],
+    ['GET', 'admin/bookings/{id}', 'booking_get'],
+    ['PUT', 'admin/bookings/{id}', 'booking_update'],
+    ['DELETE', 'admin/bookings/{id}', 'booking_delete'],
     ['GET', 'admin/settings/{name}', 'setting_get'],
     ['PUT', 'admin/settings/{name}', 'setting_put'],
     ['GET', 'admin/content/{name}', 'collection_list'],
@@ -71,7 +84,7 @@ $routes = [
 ];
 
 // Content routes need every content table; creates any added since the last deploy (e.g. the blog).
-if ($path === 'public/content' || ($parts[0] ?? '') === 'admin') {
+if ($path === 'public/content' || ($parts[0] ?? '') === 'admin' || ($parts[1] ?? '') === 'agreements') {
     ensure_schema();
 }
 

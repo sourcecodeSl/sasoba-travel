@@ -26,6 +26,7 @@ Browser ──► Vite (5173 dev / 4173 preview) ──► /api/*, /uploads/*  �
 | `api/index.php` | Router for every endpoint |
 | `src/auth.php` | Sign-in, first-run setup, sessions (hashed bearer tokens), brute-force lock-out |
 | `src/content.php` | Content types, settings, enquiries, image uploads, dashboard stats |
+| `src/bookings.php` | Tour bookings and the client agreements guests sign online |
 | `database/schema.sql` | Table definitions |
 | `database/setup.php` | Creates tables + loads `seed.json` |
 | `database/export-seed.mjs` | Regenerates `seed.json` from the website's built-in data |
@@ -35,7 +36,17 @@ Browser ──► Vite (5173 dev / 4173 preview) ──► /api/*, /uploads/*  �
 
 `testimonials` (travel stories), `moments`, `destinations`, `journeys`, `festivals`,
 `culture_experiences`, `stays`, `settings` (contact, about, etiquette), `enquiries`
-("Plan your trip" messages), plus `admins`, `admin_tokens`, `login_attempts`, `rate_limits`.
+("Plan your trip" messages), `bookings` (tour agreements), plus `admins`, `admin_tokens`, `login_attempts`, `rate_limits`.
+
+### Tour agreements
+
+Admin → **Tour Bookings** → *New booking*: client, package, dates, rooms (type × rooms × nights × rate),
+other charges, advance, inclusions and terms. Saving creates a private link, `/agreement/<48-hex token>`,
+to send by WhatsApp or email. The guest reads it on their phone, draws a signature and submits
+(`POST /api/public/agreements/{token}/sign`). The booking then shows as **Signed**, with a badge in the
+sidebar, and can be printed or saved as a PDF. A signed agreement can't be edited. Its signature, signer name, time, IP and
+a SHA-256 hash of the signed content are stored with it. The table is created automatically on the
+first admin request after deploy.
 
 ## Configuration
 
