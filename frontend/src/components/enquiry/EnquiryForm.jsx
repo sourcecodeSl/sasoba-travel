@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Loader2, Mail, Send } from 'lucide-react';
 import { CONTACT, whatsappLink } from '../../data/siteData.js';
@@ -6,6 +6,13 @@ import { sendEnquiry } from '../../data/content.js';
 import { WhatsAppIcon } from '../ui/BrandIcons.jsx';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Suggestions for the Country box; visitors can still type any other country.
+const COUNTRIES = [
+  'United Kingdom', 'Germany', 'France', 'Netherlands', 'Switzerland', 'Spain', 'Italy', 'India',
+  'United States', 'Canada', 'Australia', 'New Zealand', 'Ireland', 'Belgium', 'Austria', 'Sweden',
+  'Norway', 'Denmark', 'United Arab Emirates', 'Singapore', 'Maldives', 'Sri Lanka',
+];
 
 function Field({ label, required, children, className = '' }) {
   return (
@@ -37,6 +44,7 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
     message: defaultMessage,
     website: '', // honeypot
   });
+  const countryListId = useId();
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [error, setError] = useState('');
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -101,7 +109,12 @@ export default function EnquiryForm({ trip = null, source = 'Website', whatsappM
               <input type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="+44 7700 900000" className={input} />
             </Field>
             <Field label="Country">
-              <input value={form.country} onChange={set('country')} autoComplete="country-name" placeholder="United Kingdom" className={input} />
+              <input value={form.country} onChange={set('country')} list={countryListId} autoComplete="country-name" placeholder="United Kingdom" className={input} />
+              <datalist id={countryListId}>
+                {COUNTRIES.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
             </Field>
             <Field label="When would you like to travel?">
               <input value={form.travelDate} onChange={set('travelDate')} placeholder="e.g. Feb 2027, about 2 weeks" className={input} />
