@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react';
-import { useLocale } from '../../context/CurrencyContext.jsx';
 import SmartImage from '../ui/SmartImage.jsx';
 import Stars from '../ui/Stars.jsx';
 
@@ -12,7 +11,6 @@ const BADGE = {
 };
 
 export default function JourneyCard({ pkg }) {
-  const { formatPrice } = useLocale();
   return (
     <motion.article
       layout
@@ -46,13 +44,7 @@ export default function JourneyCard({ pkg }) {
             <div>
               <Stars rating={pkg.rating} className="h-3.5 w-3.5" />
               <p className="mt-1 text-xs text-white/50">
-                {pkg.priceFrom > 0 ? (
-                  <>
-                    From <span className="font-display text-2xl font-semibold text-white">{formatPrice(pkg.priceFrom)}</span> pp
-                  </>
-                ) : (
-                  <span className="text-sm font-semibold text-white/80">Price on request</span>
-                )}
+                <span className="text-sm font-semibold text-white/80">Price on request</span>
               </p>
             </div>
             <span className="flex items-center gap-1.5 text-sm font-semibold text-sun">

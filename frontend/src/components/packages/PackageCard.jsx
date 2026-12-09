@@ -1,6 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, CalendarDays, Flame, Gem, Leaf, MapPin } from 'lucide-react';
-import { useLocale } from '../../context/CurrencyContext.jsx';
 import SmartImage from '../ui/SmartImage.jsx';
 import Stars from '../ui/Stars.jsx';
 
@@ -21,7 +20,6 @@ const BADGES = {
 };
 
 export default function PackageCard({ pkg, featured = false, matched = false, onOpen }) {
-  const { formatPrice } = useLocale();
   const badge = BADGES[pkg.badge] || BADGES.Exclusive;
 
   // Subtle parallax: image drifts opposite the cursor.
@@ -112,13 +110,7 @@ export default function PackageCard({ pkg, featured = false, matched = false, on
                 </span>
               </div>
               <p className="mt-1.5 text-xs uppercase tracking-widest text-white/50">
-                {pkg.priceFrom > 0 ? (
-                  <>
-                    From <span className="font-display text-2xl font-semibold tracking-normal text-white normal-case">{formatPrice(pkg.priceFrom)}</span> pp
-                  </>
-                ) : (
-                  'Price on request'
-                )}
+                Price on request
               </p>
             </div>
             <button

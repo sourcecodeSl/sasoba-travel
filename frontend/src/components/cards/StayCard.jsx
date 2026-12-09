@@ -1,14 +1,12 @@
 import { motion } from 'framer-motion';
 import { Check, MapPin } from 'lucide-react';
 import { BUILDER, whatsappLink } from '../../data/siteData.js';
-import { useLocale } from '../../context/CurrencyContext.jsx';
 import SmartImage from '../ui/SmartImage.jsx';
 import TiltCard from '../ui/TiltCard.jsx';
 
 const TIER_LABEL = Object.fromEntries(BUILDER.tiers.map((t) => [t.id, t.label]));
 
 export default function StayCard({ s }) {
-  const { formatPrice } = useLocale();
   return (
     <motion.article
       layout
@@ -39,13 +37,7 @@ export default function StayCard({ s }) {
           </ul>
           <div className="mt-5 flex items-end justify-between border-t border-navy-900/5 pt-4">
             <p className="text-xs text-navy-800/50">
-              {s.priceFrom > 0 ? (
-                <>
-                  From <span className="font-display text-2xl font-semibold text-navy-900">{formatPrice(s.priceFrom)}</span> / night
-                </>
-              ) : (
-                <span className="text-sm font-semibold text-navy-900">Price on request</span>
-              )}
+              <span className="text-sm font-semibold text-navy-900">Price on request</span>
             </p>
             <a
               href={whatsappLink(`Hello Sasoba Travels! I'm interested in a "${s.title}" stay in ${s.location}.`)}

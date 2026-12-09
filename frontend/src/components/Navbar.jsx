@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Globe, Menu, Sparkles, Wallet, X } from 'lucide-react';
+import { Globe, Menu, Sparkles, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/siteData.js';
 import { useLocale } from '../context/CurrencyContext.jsx';
 import { useScrolled } from '../hooks/useScrolled.js';
@@ -19,14 +19,9 @@ export default function Navbar() {
 
   // Close the mobile menu whenever the page changes.
   useEffect(() => setMenuOpen(false), [pathname]);
-  const { t, currency, setCurrency, currencies, language, setLanguage, languages } = useLocale();
+  const { t, language, setLanguage, languages } = useLocale();
   useLockBody(menuOpen, () => setMenuOpen(false));
 
-  const currencyOptions = Object.entries(currencies).map(([code, c]) => ({
-    value: code,
-    label: `${c.symbol}  ${code}`,
-    short: code,
-  }));
   const languageOptions = languages.map((l) => ({ value: l.code, label: l.label, short: l.code.toUpperCase() }));
 
   return (
@@ -75,7 +70,6 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden items-center sm:flex xl:gap-0">
-            <Dropdown label="Currency" icon={Wallet} value={currency} options={currencyOptions} onChange={setCurrency} />
             <Dropdown label="Language" icon={Globe} value={language} options={languageOptions} onChange={setLanguage} />
           </div>
           <div className="hidden md:block">
@@ -132,7 +126,6 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 sm:hidden">
-              <Dropdown label="Currency" icon={Wallet} value={currency} options={currencyOptions} onChange={setCurrency} align="left" />
               <Dropdown label="Language" icon={Globe} value={language} options={languageOptions} onChange={setLanguage} align="left" />
             </div>
             <Link

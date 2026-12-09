@@ -7,12 +7,13 @@ export const unsplash = (id, w = 1600) =>
 
 // Defaults; the live values come from Admin → Contact Details.
 export const CONTACT = {
-  whatsapp: '94770000000', // international format, no "+" or spaces
-  // Official WhatsApp Business link. When set, every WhatsApp button opens it.
-  whatsappUrl: 'https://wa.me/message/MA6XB6IQI7JDA1',
-  email: 'info@sasobatravels.com',
-  phone: '+94 77 000 0000',
-  address: 'Colombo 03, Sri Lanka',
+  whatsapp: '94715505464', // international format, no "+" or spaces
+  // Official WhatsApp Business link. When set, every WhatsApp button opens it
+  // instead of the number above.
+  whatsappUrl: '',
+  email: 'info@sasobatravel.com',
+  phone: '+94 71 550 5464',
+  address: 'No 54/3A, Sumaga Mawatha, Siddamulla, Piliyandala, Sri Lanka',
 };
 
 // wa.me/message/… business links carry their own preset message and ignore ?text=,

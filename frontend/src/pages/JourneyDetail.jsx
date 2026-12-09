@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, CalendarDays, Check, Mail, MapPin, Send, X } from 'lucide-react';
 import { CONTACT, PACKAGES, findPackage, whatsappLink } from '../data/siteData.js';
 import { findDestination } from '../data/destinations.js';
-import { useLocale } from '../context/CurrencyContext.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
 import CtaBand from '../components/layout/CtaBand.jsx';
 import DestinationCard from '../components/cards/DestinationCard.jsx';
@@ -29,7 +28,6 @@ const EXCLUDED = ['International flights', 'Visa (ETA)', 'Lunches & dinners unle
 
 export default function JourneyDetail() {
   const { id } = useParams();
-  const { formatPrice } = useLocale();
   const [enquire, setEnquire] = useState(false);
   const pkg = findPackage(id);
   useSeo(
@@ -46,7 +44,7 @@ export default function JourneyDetail() {
 
   const places = (pkg.destinations || []).map(findDestination).filter(Boolean);
   const others = PACKAGES.filter((p) => p.id !== pkg.id && p.styles.some((s) => pkg.styles.includes(s))).slice(0, 3);
-  const message = `Hello Sasoba Travels! I'd love to know more about "${pkg.title}" (${pkg.days} days${pkg.priceFrom > 0 ? `, from ${formatPrice(pkg.priceFrom)} pp` : ''}).`;
+  const message = `Hello Sasoba Travels! I'd love to know more about "${pkg.title}" (${pkg.days} days).`;
 
   return (
     <>
@@ -124,9 +122,9 @@ export default function JourneyDetail() {
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <Reveal className="rounded-[2rem] bg-navy-900 p-6 text-white shadow-luxe sm:p-8">
-              <p className="text-xs uppercase tracking-widest text-white/50">Starting from</p>
-              <p className="font-display text-5xl font-semibold">{pkg.priceFrom > 0 ? formatPrice(pkg.priceFrom) : 'On request'}</p>
-              <p className="text-xs text-white/50">per person, twin share · fully customisable</p>
+              <p className="text-xs uppercase tracking-widest text-white/50">Tailor-made journey</p>
+              <p className="font-display text-5xl font-semibold">Price on request</p>
+              <p className="text-xs text-white/50">Fully customisable · personal quote within 24 hours</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs"><CalendarDays className="h-3.5 w-3.5 text-sun" /> {pkg.days} days</span>
                 <TripadvisorBadge />
@@ -189,10 +187,10 @@ export default function JourneyDetail() {
         open={enquire}
         onClose={() => setEnquire(false)}
         title={pkg.title}
-        subtitle={`${pkg.days} days${pkg.priceFrom > 0 ? ` · from ${formatPrice(pkg.priceFrom)} per person` : ''}`}
+        subtitle={`${pkg.days} days · tailor-made, price on request`}
         source={`Journey: ${pkg.title}`}
         whatsappMessage={message}
-        trip={{ journey: pkg.title, duration: `${pkg.days} days`, priceFrom: pkg.priceFrom > 0 ? formatPrice(pkg.priceFrom) : 'On request' }}
+        trip={{ journey: pkg.title, duration: `${pkg.days} days`, priceFrom: 'On request' }}
       />
     </>
   );

@@ -2,7 +2,6 @@ import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CalendarDays, Check, Mail, MapPin, X } from 'lucide-react';
-import { useLocale } from '../../context/CurrencyContext.jsx';
 import { useLockBody } from '../../hooks/useLockBody.js';
 import { CONTACT, whatsappLink } from '../../data/siteData.js';
 import SmartImage from '../ui/SmartImage.jsx';
@@ -10,12 +9,11 @@ import Stars from '../ui/Stars.jsx';
 import { TripadvisorBadge, WhatsAppIcon } from '../ui/BrandIcons.jsx';
 
 export default function ItineraryModal({ pkg, onClose }) {
-  const { formatPrice } = useLocale();
   const close = useCallback(() => onClose(), [onClose]);
   useLockBody(Boolean(pkg), close);
 
   const message = pkg
-    ? `Hello Sasoba Travels! I'd love to know more about "${pkg.title}" (${pkg.days} days${pkg.priceFrom > 0 ? `, from ${formatPrice(pkg.priceFrom)} pp` : ''}).`
+    ? `Hello Sasoba Travels! I'd love to know more about "${pkg.title}" (${pkg.days} days).`
     : '';
 
   return (
@@ -86,9 +84,9 @@ export default function ItineraryModal({ pkg, onClose }) {
 
                 <aside className="h-fit space-y-5 rounded-3xl bg-navy-900 p-6 text-white">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-white/50">Starting from</p>
-                    <p className="font-display text-4xl font-semibold">{pkg.priceFrom > 0 ? formatPrice(pkg.priceFrom) : 'On request'}</p>
-                    <p className="text-xs text-white/50">per person, twin share · fully customisable</p>
+                    <p className="text-xs uppercase tracking-widest text-white/50">Tailor-made journey</p>
+                    <p className="font-display text-4xl font-semibold">Price on request</p>
+                    <p className="text-xs text-white/50">Fully customisable · personal quote within 24 hours</p>
                   </div>
                   <ul className="space-y-2 text-sm text-white/80">
                     {pkg.highlights.map((h) => (

@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Clock, Mail, Minus, Plus, Sparkles } from 'lucide-react';
 import { BUILDER, CONTACT, whatsappLink } from '../../data/siteData.js';
-import { useLocale } from '../../context/CurrencyContext.jsx';
-import { useTripEstimate } from '../../hooks/useTripEstimate.js';
 import { ICONS } from '../ui/icons.js';
 import { WhatsAppIcon } from '../ui/BrandIcons.jsx';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import EnquiryForm from '../enquiry/EnquiryForm.jsx';
 
-const STEPS = ['Interests', 'Duration', 'Stay', 'Your Estimate'];
+const STEPS = ['Interests', 'Duration', 'Stay', 'Your Trip'];
 
 const slide = {
   enter: (dir) => ({ x: dir > 0 ? 60 : -60, opacity: 0 }),
@@ -69,7 +67,6 @@ function Stepper({ label, value, min, onChange }) {
 }
 
 export default function TripBuilder() {
-  const { formatPrice } = useLocale();
   const [[step, dir], setStep] = useState([0, 1]);
   const [trip, setTrip] = useState({
     interests: [],
@@ -79,7 +76,7 @@ export default function TripBuilder() {
     children: 0,
     name: '',
   });
-  const estimate = useTripEstimate(trip);
+  const ready = Boolean(trip.duration && trip.tier);
 
   const update = (patch) => setTrip((t) => ({ ...t, ...patch }));
   const toggleInterest = (id) =>
@@ -96,14 +93,13 @@ export default function TripBuilder() {
 
   const travellersLabel = `${trip.adults} adult${trip.adults > 1 ? 's' : ''}${trip.children ? `, ${trip.children} child${trip.children > 1 ? 'ren' : ''}` : ''}`;
 
-  const message = estimate
+  const message = ready
     ? [
         `Hello Sasoba Travels! ${trip.name ? `I'm ${trip.name} and ` : ''}I'd like a bespoke Sri Lanka itinerary:`,
         `• Interests: ${labels.interests}`,
         `• Duration: ${labels.duration}`,
         `• Accommodation: ${labels.tier}`,
         `• Travellers: ${trip.adults} adult(s), ${trip.children} child(ren)`,
-        `• Estimated budget: ${formatPrice(estimate.low)} – ${formatPrice(estimate.high)}`,
       ].join('\n')
     : '';
 
@@ -219,7 +215,7 @@ export default function TripBuilder() {
                     </>
                   )}
 
-                  {step === 3 && estimate && (
+                  {step === 3 && ready && (
                     <>
                       <h3 className="font-display text-3xl font-semibold">Your journey, at a glance</h3>
                       <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
@@ -244,7 +240,6 @@ export default function TripBuilder() {
                             duration: labels.duration,
                             accommodation: labels.tier,
                             travellers: travellersLabel,
-                            estimate: `${formatPrice(estimate.low)} – ${formatPrice(estimate.high)}`,
                           }}
                         />
                       </div>
@@ -254,33 +249,39 @@ export default function TripBuilder() {
               </AnimatePresence>
             </div>
 
-            {/* Live estimate panel */}
+            {/* Live trip summary panel */}
             <aside className="relative flex flex-col justify-between gap-6 overflow-hidden bg-navy-900 p-6 text-white sm:p-8">
               <div aria-hidden className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-teal/30 blur-3xl" />
               <div className="relative">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-sun">
-                  <Sparkles className="h-4 w-4" /> Instant estimate
+                  <Sparkles className="h-4 w-4" /> Your trip so far
                 </p>
                 <AnimatePresence mode="wait">
-                  {estimate ? (
-                    <motion.div key="est" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                      <p className="mt-4 font-display text-4xl leading-tight font-semibold">
-                        {formatPrice(estimate.low)}
-                        <span className="block text-2xl text-white/60">to {formatPrice(estimate.high)}</span>
-                      </p>
-                      <p className="mt-3 text-sm text-white/60">
-                        ≈ {formatPrice(estimate.perPerson)} per traveller · {estimate.days} days, private chauffeur-guide included
-                      </p>
-                    </motion.div>
+                  {trip.interests.length || trip.duration || trip.tier ? (
+                    <motion.ul key="sum" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 space-y-3 text-sm">
+                      {[
+                        ['Interests', labels.interests],
+                        ['Duration', labels.duration],
+                        ['Stay', labels.tier],
+                        ['Travellers', travellersLabel],
+                      ]
+                        .filter(([, v]) => v)
+                        .map(([k, v]) => (
+                          <li key={k}>
+                            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">{k}</span>
+                            <span className="font-display text-xl font-semibold">{v}</span>
+                          </li>
+                        ))}
+                    </motion.ul>
                   ) : (
                     <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 text-sm text-white/60">
-                      Choose your interests, duration and stay style to see an indicative budget for your group.
+                      Choose your interests, duration and stay style, and we’ll design a private journey around them.
                     </motion.p>
                   )}
                 </AnimatePresence>
               </div>
               <p className="relative text-[11px] leading-relaxed text-white/40">
-                Estimates exclude international flights and are indicative only. Your final quote is tailored by a journey designer.
+                Every journey is tailor-made. A journey designer will send your personal itinerary and quote within 24 hours.
               </p>
             </aside>
           </div>

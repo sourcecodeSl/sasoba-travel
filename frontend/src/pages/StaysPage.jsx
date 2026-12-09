@@ -56,7 +56,7 @@ export default function StaysPage() {
             </AnimatePresence>
           </motion.div>
           <p className="mt-8 text-center text-xs text-navy-800/50">
-            Indicative prices for two guests per night. Exact properties are matched to your dates and shared in your personal proposal.
+            Rates depend on your dates and room choice. Exact properties are matched to your dates and shared in your personal proposal.
           </p>
         </div>
       </section>
